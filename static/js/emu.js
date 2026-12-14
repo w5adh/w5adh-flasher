@@ -23,9 +23,9 @@ const KEYMAP = {
 };
 // Each radio's drawing, cropped to the radio's face (no antenna, no battery pack)
 const PICTURES = {
-	dm32: { src: "static/img/radios/dm32-frame.svg", crop: [0, 250, 590, 1040], width: 524 },	// the screen at 1:1
-	md380: { src: "static/img/radios/md380-frame.svg", crop: [0, 480, 360, 650], width: 576 },	// the screen at 2:1
-	mduv380: { src: "static/img/radios/mduv390.svg", crop: [0, 480, 360, 650], width: 576 },
+	dm32: { src: "static/img/radios/dm32-frame.svg", crop: [0, 250, 590, 1040], width: 262 },	// the screen at 1:2
+	md380: { src: "static/img/radios/md380-frame.svg", crop: [0, 480, 360, 650], width: 288 },	// the screen at 1:1
+	mduv380: { src: "static/img/radios/mduv390.svg", crop: [0, 480, 360, 650], width: 288 },
 };
 const KEYBOARD = { ArrowUp: "up", ArrowDown: "down", Enter: "ok", Escape: "back", Backspace: "back", "*": "quick", "#": "ctx" };
 
@@ -106,7 +106,8 @@ async function launch(tree, radio, start) {
 	Object.assign(canvas.style, { left: `${((sx - vx) / vw) * 100}%`, top: `${((sy - vy) / vh) * 100}%`,
 		width: `${(sw / vw) * 100}%`, height: `${(sh / vh) * 100}%` });
 	body.style.aspectRatio = `${vw} / ${vh}`;
-	body.style.width = `min(${pic.width}px, 92vw)`;
+	// never taller than most of the window, so the whole radio is in view while it is used
+	body.style.width = `min(${pic.width}px, 92vw, calc(70vh * ${vw} / ${vh}))`;
 	canvas.classList.toggle("pixels", dw <= 160);
 	body.append(canvas);
 	for (const el of svg.querySelectorAll("[id^='key-']")) {
