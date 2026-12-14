@@ -147,7 +147,7 @@ if (strip) {
 		prev.type = next.type = "button";
 		prev.setAttribute("aria-label", "Previous screen");
 		next.setAttribute("aria-label", "Next screen");
-		head.append(title, h("span", "bx-shots-note", "Charcoal style, from the firmware's screen simulator"), prev, next);
+		head.append(title, h("span", "bx-shots-note", "Charcoal style, representative screens"), prev, next);
 		const row = h("div", "bx-shots-row");
 		row.tabIndex = 0;
 		row.setAttribute("aria-label", `${name} screenshots`);

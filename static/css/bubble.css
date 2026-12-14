@@ -239,7 +239,7 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 .bx-shots-btn:hover { background: var(--surface-2); }
 .bx-shots-row { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 12px; scrollbar-width: thin; }
 .bx-shot { flex: none; margin: 0; scroll-snap-align: start; padding: 10px; border-radius: var(--radius); background: var(--surface); }
-.bx-shot img { display: block; height: 220px; width: auto; max-width: none; border-radius: 6px; background: #000; image-rendering: pixelated; }
+.bx-shot img { display: block; height: 240px; width: auto; max-width: none; border-radius: 6px; background: #000; }
 .bx-shot figcaption { margin-top: 8px; text-align: center; font-weight: 700; font-size: .88rem; color: var(--text); max-width: 100%; }
-@media (max-width: 600px) { .bx-shot img { height: 180px; } }
+@media (max-width: 600px) { .bx-shot img { height: 200px; } }
 @media (prefers-reduced-motion: no-preference) { .bx-shots-row { scroll-behavior: smooth; } }
