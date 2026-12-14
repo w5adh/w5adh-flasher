@@ -329,9 +329,18 @@ async function noteReadout(data) {
 	} catch (e) { diag.error("flash/readout hash", e); }
 }
 
+// Capsule's install counter (tools/counter, data/site.json counter_url): one for each install that finishes, never in
+// practice mode. Only the +1 is sent, nothing about the radio or the user; fire and forget
+function countInstall() {
+	const url = S.data.site.counter_url;
+	if (!url || S.sim) return;
+	fetch(new URL("hit", url), { method: "POST", keepalive: true }).catch(() => {});
+}
+
 // Fire and forget: a flash never waits for these or fails because of them. The vendor firmware known by now goes along
 function flashStarted(what) {
 	diag.note("flash started", what);
+	S.countInstall = what?.task === "install" && !S.sim;
 	const id = useId();
 	if (!id) return null;
 	S.useId = null;
@@ -356,6 +365,8 @@ async function flashFinished(started, error = null) {
 	stopBars();	// a bar left short of 100% by a failure or a cancel stops saying it waits
 	if (error) errorText(error);
 	else diag.note("flash finished");
+	if (!error && S.countInstall) countInstall();
+	S.countInstall = false;
 	if (!started) return;
 	await started.sent;
 	// the readout may have come after the start (the backup task), so the end carries it too

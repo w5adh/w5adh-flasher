@@ -297,3 +297,7 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 /* a radio still in development: the note above its emulator */
 .bx-emu-dev { border-left: 4px solid var(--warn, #e0a030); background: var(--warn-soft, rgba(224, 160, 48, .12));
 	border-radius: 10px; padding: 10px 14px; margin: 10px 0 0; max-width: 60ch; }
+
+/* the install counter under the hero text (tools/counter) */
+.bx-count { margin: 14px 0 0; font-size: 15px; color: var(--muted, #b9b2a2); }
+.bx-count strong { color: var(--tan, #d8cba6); font-size: 18px; }
