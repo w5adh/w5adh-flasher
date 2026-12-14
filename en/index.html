@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="../static/img/favicon-w5adh.png?v=2">
 <link rel="stylesheet" href="../static/css/tokens.css?v=c5918d4d68">
 <link rel="stylesheet" href="../static/css/site.css?v=6276ed067d">
-<link rel="stylesheet" href="../static/css/bubble.css?v=2">
+<link rel="stylesheet" href="../static/css/bubble.css?v=3">
 <script>try{var t=localStorage.getItem("rfoundry-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="page-bubble" data-root="../" data-home="../en/" data-gl-more="More">
@@ -91,6 +91,14 @@
 		<a class="bx-card" href="../en/flash/index.html#radio=md380-uhf"><span class="bx-kicker">TYT · UHF</span><h3>MD-380</h3><p>USB cable. Dual watch, and the caller's location beside their ID.</p><span class="bx-go" aria-hidden="true">→</span></a>
 		<a class="bx-card" href="../en/flash/index.html#radio=mduv390-5w"><span class="bx-kicker">TYT · 5 W</span><h3>MD-UV380 / UV390</h3><p>USB cable. The 5 W build only.</p><span class="bx-go" aria-hidden="true">→</span></a>
 	</div>
+</section>
+
+<section class="wrap bx-section" id="modes" aria-labelledby="modes-title">
+	<h2 id="modes-title">Every mode, one radio</h2>
+	<p class="bx-sub" id="modes-lead">What each radio's current firmware on this site can do, read from the firmware itself.</p>
+	<div class="bx-modes-key" aria-hidden="true"><span></span><span class="bx-mk">DM-32UV</span><span class="bx-mk">MD-380</span><span class="bx-mk">MD-UV380</span></div>
+	<ul class="bx-modes" id="modes-list" role="list"></ul>
+	<noscript><p class="bx-sub">DM-32UV: FM, DMR, P25, NXDN, System Fusion, D-STAR, M17, airband AM, broadcast FM, CW and APRS.</p></noscript>
 </section>
 
 <section class="wrap bx-section" id="styles" aria-labelledby="styles-title">
@@ -196,6 +204,46 @@
 	if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => show((cur + 1) % S.length), 2600);
 	const nav = document.getElementById("site-nav"), tog = document.querySelector(".nav-toggle");
 	tog.addEventListener("click", () => { const o = nav.classList.toggle("open"); tog.setAttribute("aria-expanded", String(o)); });
+}
+
+{
+	// The modes, by the firmware feature that carries each (data/releases.json, the images this site installs)
+	const MODES = [
+		["FM", "FM", "Analog voice with CTCSS and DCS tones"],
+		["DMR", "DMR", "Tier II talkgroups and contacts", { DMR_TRUNK: "Tier III trunking" }],
+		["P25", "P25", "Phase 1 voice", { P25_TRUNK: "trunking" }],
+		["P25_PHASE2", "P25 Phase 2", "TDMA voice on Phase 2 systems"],
+		["NXDN", "NXDN", "Conventional digital voice"],
+		["YSF", "System Fusion", "C4FM voice in V/D-1, DN and VW"],
+		["DSTAR", "D-STAR", "DV voice", null, "Experimental"],
+		["M17", "M17", "Open Codec 2 voice", null, "Experimental"],
+		["AM_RX", "Airband AM", "Receive the aircraft band"],
+		["BCAST_FM", "Broadcast FM", "Listen to 88 to 108 MHz"],
+		["CW", "CW", "Morse receive", null, "Experimental"],
+		["APRS", "APRS", "Position beacons and messages"],
+		["MDC1200", "MDC-1200", "PTT ID on FM"],
+	];
+	const RADIOS = [["dm32", "DM-32UV"], ["md380-uhf", "MD-380"], ["mduv390-5w", "MD-UV380"]];
+	const list = document.getElementById("modes-list"), lead = document.getElementById("modes-lead");
+	const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+	fetch("../data/releases.json").then((r) => r.json()).then(({ releases }) => {
+		const feats = Object.fromEntries(RADIOS.map(([id]) => {
+			const r = releases.find((e) => e.board === id && (e.variant || "full") === "full");
+			return [id, new Set((r?.features || "").split(","))];
+		}));
+		const rows = MODES.map(([key, name, text, extra, tag]) => {
+			const on = RADIOS.map(([id]) => feats[id].has(key));
+			const more = Object.entries(extra || {}).filter(([k]) => RADIOS.some(([id]) => feats[id].has(k))).map(([, v]) => v);
+			return { name, text: [text, ...more].join(", "), tag, on, n: on.filter(Boolean).length };
+		}).filter((m) => m.n);
+		list.innerHTML = rows.map((m) => `<li class="bx-mode"><div><b>${esc(m.name)}</b>${m.tag ? `<span class="bx-tagx">${esc(m.tag)}</span>` : ""}` +
+			`<span>${esc(m.text)}</span></div><div class="bx-has">` +
+			m.on.map((y, i) => `<span class="${y ? "y" : "n"}" title="${esc(RADIOS[i][1])}: ${y ? "yes" : "no"}">` +
+				`<i aria-hidden="true">${y ? "✓" : "–"}</i><em>${esc(RADIOS[i][1])}</em><span class="sr">${y ? "" : " not"} supported</span></span>`).join("") +
+			`</div></li>`).join("");
+		const dm = rows.filter((m) => m.on[0]).length;
+		lead.textContent = `The DM-32UV runs ${dm} of these ${rows.length} modes, more than any radio here. Read from the firmware this site installs, so it stays current.`;
+	}).catch(() => { list.innerHTML = ""; });
 }
 </script>
 </body>

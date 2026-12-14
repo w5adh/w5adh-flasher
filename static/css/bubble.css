@@ -201,3 +201,28 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 .page-head.compact .bx-head .bx-tall { height: 170px; }
 .page-head.compact .bx-head .bx-wide { width: 210px; }
 @media (max-width: 600px) { .page-head .bx-head { display: none; } }
+
+/* ---- Modes: each one a bubble row, as on the radio's menu, with a pill per radio ---- */
+.bx-modes { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.bx-mode, .bx-modes-key { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, 7.2rem); gap: 6px; align-items: center; }
+.bx-mode { padding: 10px 10px 10px 20px; border-radius: var(--radius-sm); background: var(--surface); }
+.bx-mode > div:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; }
+.bx-mode b { font-size: 1.12rem; }
+.bx-mode div > span:last-child { flex-basis: 100%; color: var(--muted); font-size: .9rem; }
+.bx-tagx { padding: 0 8px; border-radius: 999px; background: #000; color: var(--gold); font-size: .72rem; font-weight: 700; }
+.bx-has { display: contents; }
+.bx-has > span { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; border-radius: 999px; font-weight: 700; font-size: .85rem; }
+.bx-has .y { background: var(--text); color: var(--accent-text); }
+.bx-has .n { background: #000; color: var(--border); }
+.bx-has i { font-style: normal; }
+.bx-has em { display: none; font-style: normal; }
+.bx-modes-key { padding: 0 10px 2px 20px; }
+.bx-mk { text-align: center; font-size: .8rem; font-weight: 700; color: var(--faint); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (max-width: 700px) {
+	.bx-modes-key { display: none; }
+	.bx-mode { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 12px; }
+	.bx-mode > div:first-child { grid-column: 1 / -1; padding: 0 6px 4px; }
+	.bx-has em { display: inline; }
+	.bx-has > span { font-size: .78rem; }
+}
