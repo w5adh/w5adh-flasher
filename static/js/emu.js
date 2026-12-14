@@ -23,9 +23,9 @@ const KEYMAP = {
 };
 // Each radio's drawing, cropped to the radio's face (no antenna, no battery pack)
 const PICTURES = {
-	dm32: { src: "static/img/radios/dm32-frame.svg", crop: [0, 250, 590, 1040], width: 262 },	// the screen at 1:2
-	md380: { src: "static/img/radios/md380-frame.svg", crop: [0, 480, 360, 650], width: 288 },	// the screen at 1:1
-	mduv380: { src: "static/img/radios/mduv390.svg", crop: [0, 480, 360, 650], width: 288 },
+	dm32: { src: "static/img/radios/dm32-frame.svg", crop: [0, 250, 590, 1040], width: 215 },
+	md380: { src: "static/img/radios/md380-frame.svg", crop: [0, 480, 360, 650], width: 260 },
+	mduv380: { src: "static/img/radios/mduv390.svg", crop: [0, 480, 360, 650], width: 260 },
 };
 const KEYBOARD = { ArrowUp: "up", ArrowDown: "down", Enter: "ok", Escape: "back", Backspace: "back", "*": "quick", "#": "ctx" };
 
@@ -37,6 +37,21 @@ const h = (tag, attrs = {}, ...kids) => {
 };
 
 let current = null;	// { tree, radio, stop }
+// The Emulator page (data-bubble-emu-pick): a list of every radio with an emulator above it, chosen by #radio=<id>
+const picker = box?.hasAttribute("data-bubble-emu-pick");
+let radios = [], started = false;
+
+function heading(radio, title) {
+	if (!picker) return [h("h2", {}, title)];
+	const sel = h("select", { "aria-label": "Radio model" },
+		...radios.map((r) => h("option", { value: r.id, ...(r.id === radio.id ? { selected: "" } : {}) }, r.name)));
+	sel.addEventListener("change", () => {
+		const r = radios.find((x) => x.id === sel.value);
+		history.replaceState(null, "", "#radio=" + r.id);
+		render(r);
+	});
+	return [h("label", { class: "bx-emu-pick" }, h("span", {}, "Radio"), sel)];
+}
 
 function render(radio) {
 	const tree = TREES[radio?.flash?.board];
@@ -49,10 +64,12 @@ function render(radio) {
 	const start = h("button", { type: "button", class: "bx-btn bx-btn-main" }, "Start the emulator");
 	box.replaceChildren(
 		h("div", { class: "bx-emu-intro" },
-			h("h2", {}, `Try the ${radio.name} before you flash`),
+			...heading(radio, picker ? `${radio.name} emulator` : `Try the ${radio.name} before you flash`),
 			h("p", {}, "This runs the firmware's own screen code in your browser, with simulated radio traffic. Press keys, change the style, key up or take an incoming call. Nothing connects to a radio."),
 			start, h("p", { class: "bx-emu-small" }, "About 2 MB to load. Keyboard: arrows, Enter, Esc, digits, space to talk.")));
 	start.addEventListener("click", () => launch(tree, radio, start));
+	// the Emulator page: once one radio was started, the next one picked starts at once
+	if (picker && started) launch(tree, radio, start);
 }
 
 async function launch(tree, radio, start) {
@@ -106,8 +123,9 @@ async function launch(tree, radio, start) {
 	Object.assign(canvas.style, { left: `${((sx - vx) / vw) * 100}%`, top: `${((sy - vy) / vh) * 100}%`,
 		width: `${(sw / vw) * 100}%`, height: `${(sh / vh) * 100}%` });
 	body.style.aspectRatio = `${vw} / ${vh}`;
-	// never taller than most of the window, so the whole radio is in view while it is used
-	body.style.width = `min(${pic.width}px, 92vw, calc(70vh * ${vw} / ${vh}))`;
+	// never taller than most of the window, so the whole radio is in view while it is used, and leaving room beside it
+	// for the controls
+	body.style.width = `min(${pic.width}px, calc(100vw - 205px), calc(62vh * ${vw} / ${vh}))`;
 	canvas.classList.toggle("pixels", dw <= 160);
 	body.append(canvas);
 	for (const el of svg.querySelectorAll("[id^='key-']")) {
@@ -139,7 +157,8 @@ async function launch(tree, radio, start) {
 		h("button", { type: "button", onclick: () => { mod.ccall("emu_start", "number", ["string", "number"], [geom, STYLE_IDS[tree](style)]); draw(); } }, "Reset"));
 	const panel = h("div", { class: "bx-emu" }, body, bar,
 		h("p", { class: "bx-emu-small" }, "Tap the radio's keys. Hold PTT to talk. On a computer: arrows, Enter, Esc, digits, * and #, space to talk. Sample stations are made up; the screen code is the firmware's."));
-	box.replaceChildren(h("h2", {}, `${radio.name} emulator`), panel);
+	box.replaceChildren(...heading(radio, `${radio.name} emulator`), panel);
+	started = true;
 
 	const onKey = (e) => {
 		if (!panel.isConnected || e.target.closest?.("select, input, textarea")) return;
@@ -161,6 +180,10 @@ async function launch(tree, radio, start) {
 
 if (box) {
 	document.addEventListener("bubble:radio", (e) => e.detail && render(e.detail));
-	fetch(new URL("data/radios.json", base)).then((r) => r.json())
-		.then((d) => { if (!current) render(d.radios.find((x) => x.flash.board === box.dataset.bubbleEmu)); }).catch(() => {});
+	fetch(new URL("data/radios.json", base)).then((r) => r.json()).then((d) => {
+		radios = d.radios.filter((x) => TREES[x.flash?.board]);
+		if (current) return;
+		const want = picker && /radio=([\w-]+)/.exec(location.hash)?.[1];
+		render(radios.find((x) => x.id === want) || radios.find((x) => x.flash.board === box.dataset.bubbleEmu) || radios[0]);
+	}).catch(() => {});
 }

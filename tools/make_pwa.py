@@ -21,6 +21,7 @@ PAGES = [
     "index.html", "flash/index.html", "codeplug/index.html",
     "en/index.html", "en/flash/index.html", "en/codeplug/index.html",
     "satellite/index.html", "en/satellite/index.html",
+    "emulator/index.html", "en/emulator/index.html",
 ]
 RUNTIME_ONLY = ("downloads/", "firmware/")  # cached on fetch, never precached
 

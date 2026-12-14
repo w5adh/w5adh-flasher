@@ -249,9 +249,12 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 .bx-emu-box > h2, .bx-emu-intro h2 { margin: 0 0 12px; font-size: 1.3rem; }
 .bx-emu-intro p { color: var(--muted); max-width: 60ch; }
 .bx-emu-small { color: var(--faint); font-size: .82rem; margin: 10px 0 0; }
-.bx-emu { display: grid; justify-items: center; gap: 14px; }
+/* the radio on the left, its controls in a column beside it, the help line under both */
+.bx-emu { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; gap: 14px 22px; }
+.bx-emu > .bx-emu-small { grid-column: 1 / -1; justify-self: center; }
 .bx-emu-body { position: relative; max-width: 100%; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
-.bx-emu-body svg { display: block; width: 100%; height: 100%; overflow: visible; }
+/* cut at the crop: no antenna over the screenshots, no battery pack over the controls */
+.bx-emu-body svg { display: block; width: 100%; height: 100%; overflow: hidden; }
 .bx-emu-screen { position: absolute; display: block; background: #000; }
 .bx-emu-screen.pixels { image-rendering: pixelated; }
 .bx-emu-body .bx-key { cursor: pointer; transition: filter .08s; }
@@ -262,10 +265,11 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 	background: linear-gradient(90deg, #111, #2c2c2c); color: #8a8a8a; font: 700 .62rem/1 var(--font-sans); writing-mode: vertical-rl;
 	cursor: pointer; touch-action: none; box-shadow: inset 0 0 0 1px #3a3a3a; }
 .bx-emu-body.talking .bx-emu-sideptt { background: #ff2a1f; color: #fff; }
-.bx-emu-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.bx-emu-bar { display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 136px; }
 .bx-emu-bar button, .bx-emu-style select { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--surface); color: var(--text); font: 700 .9rem/1 var(--font-sans); cursor: pointer; }
 .bx-emu-bar button:hover { background: var(--surface-2); }
-.bx-emu-style { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .85rem; color: var(--muted); }
+.bx-emu-style { display: flex; flex-direction: column; align-items: stretch; gap: 4px; font-weight: 700; font-size: .8rem; color: var(--muted); }
+.bx-emu-style select { width: 100%; padding: 0 10px; }
 .bx-emu-style select { font-size: 16px; }
 .bx-emu-box .bx-emu-small { text-align: center; max-width: 60ch; }
 
@@ -277,3 +281,15 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 .cap-mark { display: block; height: 30px; width: auto; }
 .cap-hero { margin: 0 0 22px; line-height: 0; }
 .cap-hero img { display: block; height: clamp(48px, 7vw, 76px); width: auto; max-width: 100%; }
+
+/* The Emulator page (en/emulator/): the radio list over the emulator */
+.bx-emu-pick { display: flex; align-items: center; gap: 10px; margin: 0 0 16px; font-weight: 700; color: var(--muted); }
+.bx-emu-pick select { min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--surface); color: var(--text);
+	font: 700 16px/1 var(--font-sans); cursor: pointer; max-width: 100%; }
+@media (max-width: 480px) {
+	.bx-emu-box { padding: 16px 12px; }
+	.bx-emu { gap: 12px 12px; }
+	.bx-emu-bar { width: 118px; gap: 8px; }
+	.bx-emu-bar button, .bx-emu-style select { min-height: 40px; padding: 0 10px; font-size: .8rem; }
+	.bx-emu-style select { font-size: 16px; }
+}
