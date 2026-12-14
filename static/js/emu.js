@@ -13,8 +13,20 @@ const base = new URL("../../", import.meta.url);
 // STYLES order (UI_STYLE_* of that tree: the DM-32UV's custom-ui.patch, tyt/core/ui/ui_svc.h)
 const TREES = { dm32: "dm32", md380: "tyt", mduv380: "tyt" };
 const STYLE_IDS = { dm32: (i) => 4 + i, tyt: (i) => (i === 0 ? 2 : i === 1 ? 1 : i + 1) };
-const KEYS = [["▲", "up"], ["MENU", "ok"], ["▼", "down"], ["BACK", "back"], ["★ QUICK", "quick"], ["#", "ctx"],
-	["1", "1"], ["2", "2"], ["3", "3"], ["4", "4"], ["5", "5"], ["6", "6"], ["7", "7"], ["8", "8"], ["9", "9"], ["0", "0"]];
+// The drawing's keys (key-<name> in static/img/radios/*.svg) to the simulator's: what each does on that radio
+const DIGITS = Object.fromEntries([..."0123456789"].map((d) => [d, d]));
+const KEYMAP = {
+	// DM-32UV: the list key left of the pad is MENU/OK, the house key right of it BACK, P1/P2 the pad's sides
+	dm32: { ...DIGITS, green: "ok", red: "back", up: "up", down: "down", left: "left", right: "right", star: "quick", hash: "ctx", ptt: "ptt" },
+	// MD-380 / MD-UV380: the green key is MENU/OK, the red one BACK
+	tyt: { ...DIGITS, green: "ok", red: "back", up: "up", down: "down", star: "quick", hash: "ctx", ptt: "ptt" },
+};
+// Each radio's drawing, cropped to the radio's face (no antenna, no battery pack)
+const PICTURES = {
+	dm32: { src: "static/img/radios/dm32-frame.svg", crop: [0, 250, 590, 1040], width: 524 },	// the screen at 1:1
+	md380: { src: "static/img/radios/md380-frame.svg", crop: [0, 480, 360, 650], width: 576 },	// the screen at 2:1
+	mduv380: { src: "static/img/radios/mduv390.svg", crop: [0, 480, 360, 650], width: 576 },
+};
 const KEYBOARD = { ArrowUp: "up", ArrowDown: "down", Enter: "ok", Escape: "back", Backspace: "back", "*": "quick", "#": "ctx" };
 
 const h = (tag, attrs = {}, ...kids) => {
@@ -65,8 +77,7 @@ async function launch(tree, radio, start) {
 	let style = 0;
 	if (!mod.ccall("emu_start", "number", ["string", "number"], [geom, STYLE_IDS[tree](style)])) return;
 	const w = mod._emu_width(), hgt = mod._emu_height();
-	const canvas = h("canvas", { width: w, height: hgt, class: `bx-emu-screen ${dw > dh ? "wide" : "tall"}`, role: "img",
-		"aria-label": `${radio.name} screen` });
+	const canvas = h("canvas", { width: w, height: hgt, class: "bx-emu-screen", role: "img", "aria-label": `${radio.name} screen` });
 	const ctx = canvas.getContext("2d");
 	const img = ctx.createImageData(w, hgt);
 	const draw = () => {
@@ -75,25 +86,58 @@ async function launch(tree, radio, start) {
 		ctx.putImageData(img, 0, 0);
 	};
 	const press = (token) => { run(token); draw(); };
+	let talking = false;
+	const talk = (on) => { if (on === talking) return; talking = on; body.classList.toggle("talking", on); press(on ? "pttdown" : "pttup"); };
+
+	// The radio: its drawing (the one its install steps show), the live screen laid over the drawing's screen, and the
+	// drawing's own keys (key-<name>) as the buttons
+	const pic = PICTURES[radio.flash.board];
+	const body = h("div", { class: "bx-emu-body" });
+	const svgText = await (await fetch(new URL(pic.src, base))).text();
+	body.innerHTML = svgText;
+	const svg = body.querySelector("svg");
+	svg.setAttribute("viewBox", pic.crop.join(" "));
+	svg.removeAttribute("width");
+	svg.removeAttribute("height");
+	svg.setAttribute("aria-hidden", "true");
+	const scr = svg.querySelector("#screen");
+	const sx = +scr.getAttribute("x"), sy = +scr.getAttribute("y"), sw = +scr.getAttribute("width"), sh = +scr.getAttribute("height");
+	const [vx, vy, vw, vh] = pic.crop;
+	Object.assign(canvas.style, { left: `${((sx - vx) / vw) * 100}%`, top: `${((sy - vy) / vh) * 100}%`,
+		width: `${(sw / vw) * 100}%`, height: `${(sh / vh) * 100}%` });
+	body.style.aspectRatio = `${vw} / ${vh}`;
+	body.style.width = `min(${pic.width}px, 92vw)`;
+	canvas.classList.toggle("pixels", dw <= 160);
+	body.append(canvas);
+	for (const el of svg.querySelectorAll("[id^='key-']")) {
+		const name = el.id.slice(4), token = KEYMAP[tree][name];
+		if (!token) continue;
+		el.classList.add("bx-key");
+		if (token === "ptt") {
+			el.addEventListener("pointerdown", (e) => { e.preventDefault(); el.setPointerCapture?.(e.pointerId); talk(true); });
+			for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) el.addEventListener(ev, () => talk(false));
+		} else {
+			el.addEventListener("pointerdown", (e) => { e.preventDefault(); el.classList.add("down"); press(token); });
+			for (const ev of ["pointerup", "pointerleave", "pointercancel"]) el.addEventListener(ev, () => el.classList.remove("down"));
+		}
+	}
+	// a radio whose drawing leaves the PTT out (the DM-32UV's shows its face only): a side key where the PTT sits
+	if (!svg.querySelector("#key-ptt")) {
+		const side = h("button", { type: "button", class: "bx-emu-sideptt", "aria-label": "Push to talk (hold)" }, "PTT");
+		side.addEventListener("pointerdown", (e) => { e.preventDefault(); side.setPointerCapture(e.pointerId); talk(true); });
+		for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) side.addEventListener(ev, () => talk(false));
+		body.append(side);
+	}
 
 	const styleSel = h("select", { "aria-label": "Visual style" }, ...STYLES.map(([n], i) => h("option", { value: String(i) }, n)));
 	styleSel.addEventListener("change", () => { style = Number(styleSel.value); mod._emu_style(STYLE_IDS[tree](style)); draw(); });
-	const keys = h("div", { class: "bx-emu-keys" }, ...KEYS.map(([label, token]) =>
-		h("button", { type: "button", onclick: () => press(token), "aria-label": label === "▲" ? "Up" : label === "▼" ? "Down" : label }, label)));
-	const ptt = h("button", { type: "button", class: "bx-emu-ptt", "aria-label": "Push to talk (hold)" }, "PTT");
-	let talking = false;
-	const talk = (on) => { if (on === talking) return; talking = on; ptt.classList.toggle("on", on); press(on ? "pttdown" : "pttup"); };
-	ptt.addEventListener("pointerdown", (e) => { e.preventDefault(); ptt.setPointerCapture(e.pointerId); talk(true); });
-	for (const ev of ["pointerup", "pointercancel", "lostpointercapture"]) ptt.addEventListener(ev, () => talk(false));
-	const sim = h("div", { class: "bx-emu-sim" },
+	const bar = h("div", { class: "bx-emu-bar" },
+		h("label", { class: "bx-emu-style" }, "Style", styleSel),
 		h("button", { type: "button", onclick: () => press("rx:9991234,91,g") }, "Incoming call"),
 		h("button", { type: "button", onclick: () => press("rxend") }, "End call"),
 		h("button", { type: "button", onclick: () => { mod.ccall("emu_start", "number", ["string", "number"], [geom, STYLE_IDS[tree](style)]); draw(); } }, "Reset"));
-	const panel = h("div", { class: "bx-emu" },
-		h("div", { class: "bx-emu-radio" }, canvas),
-		h("div", { class: "bx-emu-controls" },
-			h("label", { class: "bx-emu-style" }, "Visual style", styleSel), ptt, keys, sim,
-			h("p", { class: "bx-emu-small" }, "Sample stations and channels are made up. The screen code is the firmware's; the radio around it is simulated.")));
+	const panel = h("div", { class: "bx-emu" }, body, bar,
+		h("p", { class: "bx-emu-small" }, "Tap the radio's keys. Hold PTT to talk. On a computer: arrows, Enter, Esc, digits, * and #, space to talk. Sample stations are made up; the screen code is the firmware's."));
 	box.replaceChildren(h("h2", {}, `${radio.name} emulator`), panel);
 
 	const onKey = (e) => {
@@ -105,7 +149,7 @@ async function launch(tree, radio, start) {
 	const onKeyUp = (e) => { if (e.key === " ") talk(false); };
 	document.addEventListener("keydown", onKey);
 	document.addEventListener("keyup", onKeyUp);
-	// time passes for the radio while the panel is on screen: animations, timeouts, the end of a call
+	// time passes for the radio while it is on screen: animations, timeouts, the end of a call
 	let visible = true;
 	const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; });
 	io.observe(canvas);

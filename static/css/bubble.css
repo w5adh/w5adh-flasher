@@ -249,25 +249,22 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 .bx-emu-box > h2, .bx-emu-intro h2 { margin: 0 0 12px; font-size: 1.3rem; }
 .bx-emu-intro p { color: var(--muted); max-width: 60ch; }
 .bx-emu-small { color: var(--faint); font-size: .82rem; margin: 10px 0 0; }
-.bx-emu { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: start; }
-.bx-emu-radio { padding: 14px; border-radius: 22px; background: #1b1b1b; box-shadow: 0 0 0 1px #2c2c2c, 0 20px 40px -20px #000; }
-.bx-emu-screen { display: block; image-rendering: pixelated; border-radius: 6px; background: #000; }
-.bx-emu-screen.tall { width: 240px; height: 320px; }
-.bx-emu-screen.wide { width: 320px; height: 256px; }
-.bx-emu-controls { display: grid; gap: 12px; max-width: 360px; }
-.bx-emu-style { display: grid; gap: 4px; font-weight: 700; font-size: .85rem; color: var(--muted); }
-.bx-emu-style select { min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
-.bx-emu-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
-.bx-emu-keys button, .bx-emu-sim button { min-height: 44px; border: 0; border-radius: 999px; background: var(--surface); color: var(--text); font: 700 .95rem/1 var(--font-sans); cursor: pointer; }
-.bx-emu-keys button:hover, .bx-emu-sim button:hover { background: var(--surface-2); }
-.bx-emu-keys button:active { background: var(--text); color: var(--accent-text); }
-.bx-emu-keys button:last-child { grid-column: 2; }
-.bx-emu-ptt { min-height: 52px; border: 0; border-radius: 999px; background: #5a1a17; color: #ffd9d4; font: 700 1rem/1 var(--font-sans); cursor: pointer; touch-action: none; user-select: none; }
-.bx-emu-ptt.on { background: #ff2a1f; color: #fff; }
-.bx-emu-sim { display: flex; flex-wrap: wrap; gap: 6px; }
-.bx-emu-sim button { padding: 0 16px; font-size: .85rem; }
-@media (max-width: 720px) {
-	.bx-emu { grid-template-columns: 1fr; justify-items: center; }
-	.bx-emu-screen.wide { width: min(320px, 78vw); height: auto; }
-	.bx-emu-controls { width: 100%; }
-}
+.bx-emu { display: grid; justify-items: center; gap: 14px; }
+.bx-emu-body { position: relative; max-width: 100%; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.bx-emu-body svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.bx-emu-screen { position: absolute; display: block; background: #000; }
+.bx-emu-screen.pixels { image-rendering: pixelated; }
+.bx-emu-body .bx-key { cursor: pointer; transition: filter .08s; }
+.bx-emu-body .bx-key:hover { filter: brightness(1.25); }
+.bx-emu-body .bx-key.down, .bx-emu-body .bx-key:active { filter: brightness(1.8); }
+.bx-emu-body.talking #key-ptt { filter: brightness(2.2) sepia(1) hue-rotate(-40deg) saturate(6); }
+.bx-emu-sideptt { position: absolute; left: -16px; top: 28%; width: 22px; height: 14%; padding: 0; border: 0; border-radius: 10px 4px 4px 10px;
+	background: linear-gradient(90deg, #111, #2c2c2c); color: #8a8a8a; font: 700 .62rem/1 var(--font-sans); writing-mode: vertical-rl;
+	cursor: pointer; touch-action: none; box-shadow: inset 0 0 0 1px #3a3a3a; }
+.bx-emu-body.talking .bx-emu-sideptt { background: #ff2a1f; color: #fff; }
+.bx-emu-bar { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; }
+.bx-emu-bar button, .bx-emu-style select { min-height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: var(--surface); color: var(--text); font: 700 .9rem/1 var(--font-sans); cursor: pointer; }
+.bx-emu-bar button:hover { background: var(--surface-2); }
+.bx-emu-style { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .85rem; color: var(--muted); }
+.bx-emu-style select { font-size: 16px; }
+.bx-emu-box .bx-emu-small { text-align: center; max-width: 60ch; }
