@@ -1222,6 +1222,7 @@ function selectRadio(r) {
 		S.backupParts = [];
 	}
 	S.radio = r;
+	S.riskOk = false;
 	S.board = fb().boards[r.flash.board];
 	S.selection = new Selection(r, S.data.features, S.data.variants);
 	S.selection.useVariant("full");
@@ -1251,6 +1252,8 @@ function firmwarePresetPicker(redraw) {
 		.filter((release) => release.variant !== "p25-phase2" || isPhase2Release(release))
 		.map(firmwarePresetId).filter((id) => isStandardPreset(id) || id === S.firmwarePreset))];
 	if (!S.radio.flash.experimental) presets.push("custom");
+	// an experimental radio with no hosted firmware (Capsule DM-1701): only the user's own test file, no preset to pick
+	if (!presets.length) return null;
 	return h("label", { class: "form-row" },
 		h("span", {}, t("flash.preset.label")),
 		h("select", { disabled: !!S.build && !S.build.error, onchange: (e) => {
@@ -1332,8 +1335,15 @@ function buildView() {
 		const custom = S.firmwarePreset === "custom";
 		const rel = selectedFirmwareRelease();
 		const busy = !!S.build && !S.build.error;
+		// An experimental radio this site hosts no firmware for: the user's own test file, at their own risk, which
+		// they confirm before going on
+		const ownOnly = !!S.radio.flash.experimental && !rel && !custom;
+		const riskKey = `flash.${S.radio.flash.experiment || S.radio.id}.risk_ok`;
+		const risk = ownOnly && tOr(riskKey, "") ? h("label", { class: "toggle" },
+			h("input", { type: "checkbox", checked: !!S.riskOk, onchange: (e) => { S.riskOk = e.target.checked; draw(); } }),
+			h("span", {}, h("strong", {}, t(riskKey)))) : null;
 		S.forward(button(busy ? [spinner(), t("flash.fw.loading")] : t(`flash.nav.to_${stepsFor()[S.step + 1]}`), go,
-			{ primary: true, disabled: busy || (!S.firmware && !rel && (custom || !S.sim)) }));
+			{ primary: true, disabled: busy || (!S.firmware && !rel && (custom || !S.sim)) || (!!risk && !S.riskOk) }));
 		const image = S.firmware ? notice(t("flash.build.image_ready", { what: S.firmware.source }), "ok")
 			: S.build?.error ? buildErrorNotice(S.build.error)
 			: busy ? h("p", { class: "muted", role: "status" }, spinner(), S.build.text)
@@ -1345,12 +1355,13 @@ function buildView() {
 				h("dt", {}, t("flash.fw.version")), h("dd", {}, (rel.name || rel.version)),
 				h("dt", {}, t("flash.fw.size")), h("dd", {}, t("flash.fw.kb", { n: Math.round(rel.size / 1024) })),
 				h("dt", {}, "SHA-256"), h("dd", {}, h("code", { class: "small" }, rel.sha256)))
-				: notice(t("flash.build.no_image"), "bad"),
-			custom ? null : h("p", {}, t("flash.fw.lead")),
+				: ownOnly ? notice(experimentalText(S.radio, "no_hosted"), "warn") : notice(t("flash.build.no_image"), "bad"),
+			custom || ownOnly ? null : h("p", {}, t("flash.fw.lead")),
 			h("p", { class: "small muted" }, t("flash.fw.codec")),
 			image,
-			custom ? null : h("details", { class: "small" }, h("summary", {}, t("flash.build.self_title")),
-				h("p", {}, S.radio.flash.experimental ? experimentalText(S.radio, "own_image") : t("flash.fw.self_text")), ownFirmwareFields(draw))));
+			custom ? null : h("details", { class: "small", open: ownOnly }, h("summary", {}, t("flash.build.self_title")),
+				h("p", {}, S.radio.flash.experimental ? experimentalText(S.radio, "own_image") : t("flash.fw.self_text")), ownFirmwareFields(draw)),
+			risk));
 	};
 	draw();
 	return wrap;

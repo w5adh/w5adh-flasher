@@ -66,7 +66,10 @@ def manifest(entries):
         "name": "Capsule Flasher",
         "short_name": "Capsule",
         "description": "Flash Capsule firmware on the DM-32UV, MD-380 and MD-UV380, and edit codeplugs in the browser.",
-        "start_url": "codeplug/",
+        # id keeps an app installed from the old start_url ("codeplug/", the Spanish editor) the same app
+        "id": "codeplug/",
+        "start_url": "en/codeplug/",
+        "lang": "en",
         "scope": "./",
         "display": "standalone",
         "background_color": "#000000",
