@@ -48,8 +48,10 @@ async function launch(tree, radio, start) {
 	start.textContent = "Loading…";
 	let mod;
 	try {
-		const { default: createEmu } = await import(new URL(`static/emu/${tree}/emu.mjs`, base).href);
-		mod = await createEmu({ locateFile: (f) => new URL(`static/emu/${tree}/${f}`, base).href });
+		// the build's source commit (emulator.yml) on the addresses: a new build is fetched, never an old saved copy
+		const v = (await (await fetch(new URL("static/emu/source.txt", base), { cache: "no-cache" })).text()).trim().slice(0, 12);
+		const { default: createEmu } = await import(new URL(`static/emu/${tree}/emu.mjs?v=${v}`, base).href);
+		mod = await createEmu({ locateFile: (f) => new URL(`static/emu/${tree}/${f}?v=${v}`, base).href });
 	} catch (e) {
 		start.disabled = false;
 		start.textContent = "Start the emulator";
