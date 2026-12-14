@@ -146,7 +146,7 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 .bx-card p { margin: 0; color: var(--muted); padding-right: 2.4rem; }
 .bx-kicker { color: var(--faint); font-size: .8rem; font-weight: 700; }
 .bx-go { position: absolute; right: 18px; bottom: 18px; display: grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 50%; background: var(--text); color: var(--accent-text); font-weight: 700; }
-.bx-radios { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.bx-radios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 
 .bx-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 10px; }
 .bx-sw { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 8px 14px 8px 8px; border: 2px solid transparent; border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-weight: 700; text-align: left; cursor: pointer; }

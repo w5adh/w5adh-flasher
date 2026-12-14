@@ -59,7 +59,8 @@ function heading(radio, title) {
 // file): said above its emulator
 function devNote(radio) {
 	const ask = radio?.flash?.experimental_guide;
-	if (!radio || radio.status === "supported" || !ask) return [];
+	// only a radio this site hosts no firmware for (the DM-1701): one with a release is installed from the flasher
+	if (!radio || radio.status === "supported" || !ask || radio.flash.experiment !== "dm1701") return [];
 	const link = h("a", { href: ask, target: "_blank", rel: "noopener" }, "send a request");
 	return [h("p", { class: "bx-emu-dev" }, h("strong", {}, "Still in development. "),
 		`Capsule for the ${radio.name} hasn't been tested on a real radio yet, and its firmware isn't on the flasher. If you'd like to test it, `,

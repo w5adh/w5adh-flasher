@@ -1251,7 +1251,8 @@ function firmwarePresetPicker(redraw) {
 	const presets = [...new Set(firmwareReleases()
 		.filter((release) => release.variant !== "p25-phase2" || isPhase2Release(release))
 		.map(firmwarePresetId).filter((id) => isStandardPreset(id) || id === S.firmwarePreset))];
-	if (!S.radio.flash.experimental) presets.push("custom");
+	// Custom builds are DM-32UV builds (tools/build_current.py): the TYT radios take the published image only
+	if (!S.radio.flash.experimental && S.radio.flash.board === "dm32") presets.push("custom");
 	// an experimental radio with no hosted firmware (Capsule DM-1701): only the user's own test file, no preset to pick
 	if (!presets.length) return null;
 	return h("label", { class: "form-row" },
