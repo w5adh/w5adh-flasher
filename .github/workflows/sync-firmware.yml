@@ -1,0 +1,91 @@
+# SPDX-License-Identifier: MIT
+# Installs the latest W5ADH Bubble release from w5adh/W5ADH-2 on this site. Every image is checked against the
+# release's SHA256SUMS and its manifest, and refused if it carries or reaches the AMBE codec (tools/set_firmware.py for
+# the DM-32UV, tools/set_tyt_firmware.py for the MD-380 and MD-UV380). Then the change is committed and GitHub Pages
+# serves it. Runs every 30 minutes, by hand (Actions > Sync firmware), or when W5ADH-2 sends a "firmware" dispatch.
+#
+# A W5ADH-2 release should carry, all made by tools/release.py in the firmware tree:
+#   SHA256SUMS
+#   rfoundry-dm32-<version>.bin / .json        DM-32UV Full (required for the DM-32UV to update), plus any presets
+#   rfoundry-md380-<version>.bin / .json       TYT MD-380 (UHF), optional
+#   rfoundry-mduv380-<version>.bin / .json     TYT MD-UV380 / MD-UV390 5 W, optional
+#   dm32-codeplug-editor.zip                   optional: updates the codeplug editor to match
+name: Sync firmware
+
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/sync-firmware.yml', 'tools/set_firmware.py', 'tools/set_tyt_firmware.py']
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [firmware]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-firmware
+  cancel-in-progress: false
+
+env:
+  FIRMWARE_REPO: w5adh/W5ADH-2
+
+jobs:
+  sync:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Latest firmware release
+        id: latest
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          if ! gh api "repos/$FIRMWARE_REPO/releases/latest" > "$RUNNER_TEMP/release.json"; then
+            echo "No published release in $FIRMWARE_REPO yet"; echo "new=false" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          TAG=$(jq -er '.tag_name' "$RUNNER_TEMP/release.json")
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          if [ -f data/w5adh-release.txt ] && [ "$(cat data/w5adh-release.txt)" = "$TAG" ]; then
+            echo "new=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "new=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install it
+        if: steps.latest.outputs.new == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.latest.outputs.tag }}
+        run: |
+          set -eu
+          FW="$RUNNER_TEMP/fw"; mkdir -p "$FW"; cd "$FW"
+          gh release download "$TAG" --repo "$FIRMWARE_REPO" --pattern SHA256SUMS \
+            --pattern "rfoundry-*.bin" --pattern "rfoundry-*.json" --pattern dm32-codeplug-editor.zip --skip-existing
+          # Check only the files that came down; SHA256SUMS may list ones this site doesn't use
+          sha256sum -c --ignore-missing SHA256SUMS
+          cd "$GITHUB_WORKSPACE"
+          VERSION="${TAG#v}"
+          if [ -f "$FW/rfoundry-dm32-$VERSION.json" ]; then
+            python3 tools/set_firmware.py "$FW"/rfoundry-dm32-*.json
+            if [ -f "$FW/dm32-codeplug-editor.zip" ]; then
+              DIGEST="sha256:$(sha256sum "$FW/dm32-codeplug-editor.zip" | cut -d' ' -f1)"
+              python3 generator/p25_data.py . || true
+              python3 tools/sync_cps.py "$FW/dm32-codeplug-editor.zip" "$VERSION" "$DIGEST"
+              python3 tools/offline_zip.py
+            fi
+          else
+            echo "No DM-32UV Full image (rfoundry-dm32-$VERSION.json) in $TAG: keeping the current DM-32UV firmware"
+          fi
+          python3 tools/set_tyt_firmware.py "$FW"
+          python3 tools/make_pwa.py --worker-only || true
+          echo "$TAG" > data/w5adh-release.txt
+          git add -A firmware data static/cps sw.js downloads
+          git add -u -- "*.html"
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898900+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Firmware from $FIRMWARE_REPO $TAG"
+          git push origin HEAD:main
