@@ -1,0 +1,98 @@
+/* SPDX-License-Identifier: MIT */
+/* Copyright (c) 2026 W5ADH */
+/* W5ADH Bubble theme: the radio's Custom style (charcoal bubbles, tan text, on black). Loaded after every other
+ * stylesheet so it wins over station.css's purple theme, in light and dark alike. */
+:root, :root[data-theme="light"], :root[data-theme="dark"], :root:not([data-theme="light"]) {
+	color-scheme: dark;
+	--font-sans: "Saira Semi Condensed", "Segoe UI", system-ui, sans-serif;
+	--font-display: "Saira Semi Condensed", "Segoe UI", system-ui, sans-serif;
+	--radius: 22px;
+	--radius-sm: 14px;
+	--bg: #000000;
+	--surface: #2b2b2b;
+	--surface-2: #363636;
+	--text: #d8c3a0;
+	--muted: #b5a283;
+	--faint: #8f8169;
+	--border: #444036;
+	--accent: #d8c3a0;
+	--accent-2: #b89b6c;
+	--accent-text: #1a1a1a;
+	--accent-soft: #3d3629;
+	--signal: #e0c48f;
+	--signal-soft: #332d22;
+	--gold: #e0b45a;
+	--link: #e6d2ae;
+	--focus: #f0dcb4;
+	--code-bg: #1e1e1e;
+	--ok: #6fd69a;
+	--ok-soft: #16301f;
+	--warn: #f2c35e;
+	--warn-soft: #362a10;
+	--bad: #ff8a7d;
+	--bad-soft: #3b1716;
+	--info-soft: #2e2a22;
+	--grad: linear-gradient(120deg, #d8c3a0 0%, #b89b6c 100%);
+	--glow: 0 10px 30px -14px rgb(216 195 160 / 35%);
+	--shadow: 0 1px 2px rgb(0 0 0 / 60%), 0 12px 30px -14px rgb(0 0 0 / 80%);
+	--hero-bg: #000000;
+	--hero-text: #e6d2ae;
+	--hero-muted: #b5a283;
+	--hero-line: rgb(216 195 160 / 10%);
+	--footer-bg: #111111;
+	--footer-text: #d8c3a0;
+	--footer-muted: #a8977a;
+}
+body { background: #000; font-weight: 500; letter-spacing: 0.01em; }
+h1, h2, h3, .brand, .btn, b, strong { font-weight: 700; }
+.mode-list b, .release-meta dt, .stepper li, table.grid th, .ed-count { font-family: var(--font-sans); }
+
+/* header and footer: charcoal bars, the brand in tan */
+.site-header { background: #141414; border-bottom: 1px solid var(--border); box-shadow: none; }
+.brand { color: var(--text); }
+.brand b { color: var(--muted); }
+.site-nav a { border-radius: 999px; }
+.site-nav a[aria-current="page"], .site-nav a[aria-current] { background: var(--surface); color: var(--text); }
+.lang-switch summary, .theme-toggle, .nav-toggle { border-radius: 999px; background: var(--surface); }
+.site-footer { background: #111; }
+
+/* hero: black, with the radio standing in a soft tan glow */
+.home-hero, .page-head {
+	background-color: #000;
+	background-image: radial-gradient(ellipse at 74% 70%, rgb(216 195 160 / 16%), transparent 55%);
+	background-size: auto;
+	color: var(--hero-text);
+}
+.home-hero { border-bottom: 1px solid var(--border); }
+.hero-copy h1, .page-head h1, .page-head.compact h1 { color: #e6d2ae; letter-spacing: -0.02em; }
+.hero-copy h1 em { color: #f3e3c4; background: none; -webkit-text-fill-color: currentColor; }
+.hero-copy .eyebrow, .station-model { color: var(--muted); font: 700 0.85rem/1.4 var(--font-sans); letter-spacing: 0.06em; }
+.hero-copy .eyebrow::before, .station-model::before { background: #d8c3a0; box-shadow: none; border-radius: 50%; }
+.hero-copy .lead, .page-head .lead, .page-head.compact .lead { color: var(--hero-muted); }
+.hero-copy .btn-primary { background: #d8c3a0; border-color: #d8c3a0; color: #1a1a1a; }
+.hero-copy .btn-primary:hover { background: #ead8b8; }
+.hero-copy .btn-ghost { border-color: #6b604d; color: var(--hero-text); }
+.station-art img { filter: drop-shadow(0 18px 15px rgb(0 0 0 / 70%)); }
+.signal-field i { border-color: rgb(216 195 160 / 28%); box-shadow: none; }
+.signal-field i:nth-child(2) { border-color: rgb(216 195 160 / 20%); }
+.signal-field i:nth-child(3) { border-color: rgb(216 195 160 / 14%); }
+.signal-field i::after { background: #d8c3a0; box-shadow: none; border-radius: 50%; }
+.page-actions .btn { background: var(--surface); color: var(--text); border-color: var(--border); }
+
+/* every option its own bubble */
+.btn, .choice, .tool-arrow, .release-links .btn { border-radius: 999px; }
+.choice { border-radius: var(--radius); }
+.btn-primary { background: #d8c3a0; border-color: #d8c3a0; color: #1a1a1a; }
+.release-card, .tool-card, .setup-card, .project-credits, .panel, .card { background: var(--surface); border-color: transparent; border-radius: var(--radius); }
+.tool-card { border-top: 0; }
+.tool-card::before { background: #d8c3a0; border-radius: 999px; }
+.tool-card + .tool-card::before { background: #b89b6c; }
+.panel { border-top: 0; }
+.mode-list { gap: 10px; background: none; border: 0; overflow: visible; }
+.mode-list li { background: var(--surface); border-radius: var(--radius); }
+.stepper { background: transparent; border: 0; padding: 0; gap: 8px; }
+.stepper li { border-radius: 999px; background: var(--surface); border: 1px solid transparent; }
+.stepper li[aria-current] { background: var(--accent-soft); color: var(--text); border-color: var(--accent); }
+.nav-bar, .summary-bar, .ed-toolbar, .ed-head, .ed-view, .ed-tabs { background: var(--surface); border-color: transparent; }
+.notice { border-radius: var(--radius-sm); }
+code { background: #1e1e1e; color: var(--text); }
