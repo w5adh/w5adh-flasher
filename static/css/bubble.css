@@ -1,6 +1,6 @@
 /* SPDX-License-Identifier: MIT */
 /* Copyright (c) 2026 W5ADH */
-/* W5ADH Bubble theme: the radio's Custom style (charcoal bubbles, tan text, on black). Loaded after every other
+/* Capsule theme: the radio's Custom style (charcoal bubbles, tan text, on black). Loaded after every other
  * stylesheet so it wins over station.css's purple theme, in light and dark alike. */
 :root, :root[data-theme="light"], :root[data-theme="dark"], :root:not([data-theme="light"]) {
 	color-scheme: dark;
@@ -268,3 +268,10 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 .bx-emu-style { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .85rem; color: var(--muted); }
 .bx-emu-style select { font-size: 16px; }
 .bx-emu-box .bx-emu-small { text-align: center; max-width: 60ch; }
+
+/* ---- Capsule: the name as a charcoal-on-tan capsule ---- */
+.cap-logo { display: inline-flex; align-items: center; padding: .18em .85em .22em; border-radius: 999px; background: #c9bf9f; color: #2b2b2a;
+	font: 700 1.15rem/1 var(--font-display); letter-spacing: .02em; }
+.brand { gap: 10px; }
+.cap-sub { color: var(--muted); font-weight: 700; font-size: .95rem; }
+.cap-big { margin: 0 0 18px; font-size: clamp(1.8rem, 4vw, 2.6rem); padding: .16em .8em .2em; }

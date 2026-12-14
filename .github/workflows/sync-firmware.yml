@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MIT
-# Installs the newest W5ADH Bubble releases from w5adh/W5ADH-2 on this site: the newest one with the DM-32UV image
+# Installs the newest Capsule releases from w5adh/W5ADH-2 on this site: the newest one with the DM-32UV image
 # (tagged v<version>, firmware.yml there) and the newest one with the MD-380 / MD-UV380 images (tagged tyt-v<version>,
 # tyt.yml there), each on its own. Every image is checked against the
 # release's SHA256SUMS and its manifest, and refused if it carries or reaches the AMBE codec (tools/set_firmware.py for

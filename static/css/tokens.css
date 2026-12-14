@@ -141,7 +141,7 @@
 	--footer-muted: #abc4cf;
 }
 
-/* W5ADH Bubble theme: the radio's Custom style (charcoal bubbles, tan text, on black) in both light and dark. It comes
+/* Capsule theme: the radio's Custom style (charcoal bubbles, tan text, on black) in both light and dark. It comes
  * last so it wins over the palettes above. */
 :root, :root[data-theme="light"], :root[data-theme="dark"], :root:not([data-theme="light"]) {
 	color-scheme: dark;
