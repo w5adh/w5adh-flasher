@@ -4,152 +4,183 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>W5ADH Bubble · W5ADH Bubble Flasher</title>
-<meta name="description" content="Update the Baofeng DM-32UV and edit its channels with the W5ADH Bubble web flasher and codeplug editor.">
+<title>W5ADH Bubble · Firmware flasher</title>
+<meta name="claude:search" content="Home page of the W5ADH Bubble Flasher, a browser firmware installer for the Baofeng DM-32UV, TYT MD-380 and MD-UV380 ham radios. A live radio screen shows the Bubble menu in each of the fourteen Visual styles, with swatches to switch between them. Black page with charcoal rounded bubbles and tan text.">
+<meta name="description" content="Install W5ADH Bubble firmware on the Baofeng DM-32UV, TYT MD-380 and MD-UV380 from your browser, and pick from fourteen Visual styles.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="W5ADH Bubble Flasher">
-<meta property="og:title" content="W5ADH Bubble · W5ADH Bubble Flasher">
-<meta property="og:description" content="Update the Baofeng DM-32UV and edit its channels with the W5ADH Bubble web flasher and codeplug editor.">
+<meta property="og:site_name" content="W5ADH Bubble">
+<meta property="og:title" content="W5ADH Bubble · Firmware flasher">
+<meta property="og:description" content="Install W5ADH Bubble firmware on the Baofeng DM-32UV, TYT MD-380 and MD-UV380 from your browser.">
 <meta property="og:url" content="https://w5adh.github.io/w5adh-flasher/en/">
 <meta property="og:locale" content="en_US">
-<meta name="generator" content="site/build_dm32.py (RadioFoundry site generator) e89121e9">
 <link rel="alternate" hreflang="es" href="https://w5adh.github.io/w5adh-flasher/">
 <link rel="alternate" hreflang="en" href="https://w5adh.github.io/w5adh-flasher/en/">
-<link rel="alternate" hreflang="x-default" href="https://w5adh.github.io/w5adh-flasher/">
 <link rel="manifest" href="../manifest.webmanifest">
-<link rel="icon" href="../static/img/favicon-w5adh.png?v=c5918d4d68" type="image/png" sizes="180x180">
-<link rel="apple-touch-icon" href="../static/img/favicon-w5adh.png?v=c5918d4d68">
+<link rel="icon" href="../static/img/favicon-w5adh.png?v=2" type="image/png" sizes="180x180">
+<link rel="apple-touch-icon" href="../static/img/favicon-w5adh.png?v=2">
 <link rel="stylesheet" href="../static/css/tokens.css?v=c5918d4d68">
 <link rel="stylesheet" href="../static/css/site.css?v=6276ed067d">
-<link rel="stylesheet" href="../static/css/station.css?v=38feb0b1f5">
-<link rel="stylesheet" href="../static/css/bubble.css?v=1">
+<link rel="stylesheet" href="../static/css/bubble.css?v=2">
 <script>try{var t=localStorage.getItem("rfoundry-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
-<body class="page-home" data-root="../" data-home="../en/" data-gl-more="More">
+<body class="page-bubble" data-root="../" data-home="../en/" data-gl-more="More">
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
 	<div class="wrap header-row">
-		<a class="brand" href="../en/index.html">
-			<span>W5ADH <b>Bubble Flasher</b></span>
-		</a>
+		<a class="brand" href="../en/index.html"><span class="bx-logo" aria-hidden="true">W5</span><span>W5ADH <b>Bubble</b></span></a>
 		<div class="header-tools">
-			<details class="lang-switch"><summary aria-label="Language" title="Language">EN</summary><nav aria-label="Language"><a href="../index.html" lang="es" hreflang="es" data-hint="Este sitio también está en español." data-go="Ver en español" data-no="No, gracias">Español</a><a href="../en/index.html" aria-current="true" lang="en" hreflang="en" data-hint="This site is also in English." data-go="View in English" data-no="No, thanks">English</a></nav></details>
-			<button class="theme-toggle" type="button" aria-label="Switch light and dark" title="Switch light and dark">◐</button>
+			<details class="lang-switch"><summary aria-label="Language" title="Language">EN</summary><nav aria-label="Language"><a href="../index.html" lang="es" hreflang="es">Español</a><a href="../en/index.html" aria-current="true" lang="en" hreflang="en">English</a></nav></details>
 			<button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
 		</div>
 		<nav id="site-nav" class="site-nav" aria-label="Main">
-			<a href="../en/index.html" aria-current="page">Home</a><a href="../en/flash/index.html">Flasher</a><a href="../en/codeplug/index.html">Codeplug editor</a>
-		<a href="satellite/index.html?check=tle">Satellite TLE Update</a>
+			<a href="../en/index.html" aria-current="page">Home</a><a href="../en/flash/index.html">Flasher</a><a href="../en/codeplug/index.html">Codeplug editor</a><a href="#styles">Visual styles</a>
 		</nav>
 	</div>
 </header>
 <main id="main">
-<section class="home-hero">
-	<div class="wrap hero-layout">
-		<div class="hero-copy">
-			<p class="eyebrow">DM-32UV  /  MD-380  /  MD-UV380</p>
-			<h1>Program<br><em>your radio.</em></h1>
-			<p class="lead">Install W5ADH Bubble firmware and edit your codeplug directly in the browser. Your radio data and backups stay on your computer.</p>
-			<div class="actions">
-				<a class="btn btn-primary" href="../en/flash/index.html">Open flasher <span aria-hidden="true">→</span></a>
-				<a class="btn btn-ghost" href="../en/codeplug/index.html">Codeplug editor</a>
+
+<section class="bx-hero">
+	<div class="wrap bx-hero-grid">
+		<div class="bx-hero-copy">
+			<p class="bx-pill">DM-32UV · MD-380 · MD-UV380</p>
+			<h1>Your radio,<br>in bubbles.</h1>
+			<p class="bx-lead">W5ADH Bubble puts every menu option in its own rounded bubble, in fourteen color styles you switch on the radio. Install it from this page over your programming cable. Nothing leaves your computer.</p>
+			<div class="bx-actions">
+				<a class="bx-btn bx-btn-main" href="../en/flash/index.html">Install firmware</a>
+				<a class="bx-btn" href="#styles">See the styles</a>
 			</div>
-			<p class="hero-requirements">Needs Chrome or Edge on a desktop computer (Web Serial) and the radio&#x27;s programming cable.</p>
+			<p class="bx-note">Chrome or Edge on a desktop computer, plus the radio's programming cable.</p>
 		</div>
-		<figure class="station-art" aria-hidden="true"><span class="signal-field"><i></i><i></i><i></i></span><img src="../static/img/radios/voxel-station.png" width="550" height="420" alt=""></figure>
+		<figure class="bx-device" aria-label="The Bubble menu on the radio's screen">
+			<div class="bx-screen" id="screen">
+				<div class="bx-row">
+					<span class="bx-b bx-grow">Zone 1 · Local</span><span class="bx-b">87%</span>
+				</div>
+				<div class="bx-b bx-chan"><small>CH 12 · FM</small><strong>146.520</strong><small>Simplex calling</small></div>
+				<div class="bx-b bx-rx"><span class="bx-tag">RX</span>W5ADH · TG 91</div>
+				<div class="bx-b bx-sel">Visual style</div>
+				<div class="bx-b">Brightness</div>
+				<div class="bx-b">Language</div>
+				<div class="bx-row bx-bar"><span class="bx-b">Back</span><span class="bx-b bx-grow"></span><span class="bx-b">OK</span></div>
+			</div>
+			<figcaption><span id="style-name">Custom</span><span class="bx-hint">Settings → Display → Visual style</span></figcaption>
+		</figure>
 	</div>
 </section>
 
-<section class="wrap home-section" aria-labelledby="served-firmware">
-	<div class="release-card">
+<section class="wrap bx-section" aria-labelledby="radios-title">
+	<h2 id="radios-title">Pick your radio</h2>
+	<div class="bx-radios">
+		<a class="bx-card" href="../en/flash/index.html"><span class="bx-kicker">Baofeng</span><h3>DM-32UV</h3><p>Programming cable. Hold PTT and SK1 while switching on for update mode.</p><span class="bx-go" aria-hidden="true">→</span></a>
+		<a class="bx-card" href="../en/flash/index.html"><span class="bx-kicker">TYT · UHF</span><h3>MD-380</h3><p>USB cable. Dual watch, and the caller's location beside their ID.</p><span class="bx-go" aria-hidden="true">→</span></a>
+		<a class="bx-card" href="../en/flash/index.html"><span class="bx-kicker">TYT · 5 W</span><h3>MD-UV380 / UV390</h3><p>USB cable. The 5 W build only.</p><span class="bx-go" aria-hidden="true">→</span></a>
+	</div>
+</section>
+
+<section class="wrap bx-section" id="styles" aria-labelledby="styles-title">
+	<h2 id="styles-title">Fourteen Visual styles</h2>
+	<p class="bx-sub">Tap a style to see it on the screen above. All of them come with the firmware.</p>
+	<div class="bx-swatches" id="swatches"></div>
+</section>
+
+<section class="wrap bx-section" aria-labelledby="steps-title">
+	<h2 id="steps-title">Three steps</h2>
+	<ol class="bx-steps">
+		<li><b>Back up</b><span>The flasher saves your radio's firmware, channels and calibration to a file first.</span></li>
+		<li><b>Install</b><span>It writes the Bubble image and adds the voice codec from your own radio.</span></li>
+		<li><b>Pick a style</b><span>On the radio: Settings → Display → Visual style.</span></li>
+	</ol>
+</section>
+
+<section class="wrap bx-section" aria-labelledby="served-firmware">
+	<div class="bx-release">
 		<div>
-			<h2 id="served-firmware"><span class="release-dot" aria-hidden="true"></span>Firmware served by this flasher</h2>
-			<p class="release-name">W5ADH Bubble <code id="fw-version">2026.12.14-de6132ab</code></p>
+			<h2 id="served-firmware"><span class="bx-dot" aria-hidden="true"></span>Firmware on this site</h2>
+			<p class="bx-release-name">W5ADH Bubble <code id="fw-version">2026.12.14-de6132ab</code></p>
 		</div>
-		<dl class="release-meta">
+		<dl class="bx-meta">
 			<div><dt>Image size</dt><dd id="fw-size">849956 B</dd></div>
 			<div><dt>SHA-256</dt><dd><code id="fw-sha256">c0158ad6ff091307d19546d7cc67de0c2231d151bcc130c9d794ffa672f13f13</code></dd></div>
 		</dl>
-		<div class="release-links">
-			<a class="btn" id="fw-image" href="../firmware/dm32/rfoundry-dm32-2026.12.14-de6132ab.bin" download>Download .bin <span aria-hidden="true">↓</span></a>
-			<div>
-				<a id="fw-manifest" href="../firmware/dm32/rfoundry-dm32-2026.12.14-de6132ab.json">Manifest</a>
-				<a id="fw-notes" href="https://github.com/w5adh/W5ADH-2/releases/tag/v2026.12.14-de6132ab">Release notes</a>
-			</div>
+		<div class="bx-release-links">
+			<a class="bx-btn" id="fw-image" href="../firmware/dm32/rfoundry-dm32-2026.12.14-de6132ab.bin" download>Download .bin</a>
+			<a id="fw-manifest" href="../firmware/dm32/rfoundry-dm32-2026.12.14-de6132ab.json">Manifest</a>
+			<a id="fw-notes" href="https://github.com/w5adh/W5ADH-2/releases/tag/v2026.12.14-de6132ab">Release notes</a>
 		</div>
 	</div>
 </section>
 
-<section class="wrap home-section" aria-labelledby="tools-title">
-	<h2 id="tools-title">Radio tools</h2>
-	<div class="home-tools">
-		<a class="tool-card" href="../en/flash/index.html">
-			<h3>Flasher</h3>
-			<p>Install or update firmware, back up your radio, restore a backup, or try the simulator.</p>
-			<span class="tool-arrow" aria-hidden="true">→</span>
-		</a>
-		<a class="tool-card" href="../en/codeplug/index.html">
-			<h3>Codeplug editor</h3>
-			<p>Read and write channels, zones, contacts, AES-256 keys and the DMR ID database. Import or export files and edit them offline.</p>
-			<span class="tool-arrow" aria-hidden="true">→</span>
-		</a>
+<section class="wrap bx-section bx-two">
+	<div class="bx-card bx-flat">
+		<h2>About the voice codec</h2>
+		<p>The images here leave out the AMBE codec, which belongs to DVSI. The flasher copies it from your radio during the backup, or from the manufacturer's firmware file you pick, and joins it to the image in your browser. FM and P25 work without it.</p>
 	</div>
-</section>
-
-
-
-<section class="wrap home-section" aria-labelledby="modes-title">
-	<h2 id="modes-title">Radio modes</h2>
-	<ul class="mode-list">
-		<li><b>D-STAR</b><span>DV digital voice</span></li>
-		<li><b>M17</b><span>Codec2 digital voice</span></li>
-		<li><b>YSF</b><span>C4FM voice in V/D-1, DN and VW</span></li>
-		<li><b>NXDN</b><span>Conventional digital voice</span></li>
-		<li><b>P25</b><span>Conventional voice and trunking</span></li>
-		<li><b>DMR</b><span>Digital voice, contacts and talkgroups</span></li>
-		<li><b>FM</b><span>Analog voice</span></li>
-		<li><b>AM</b><span>Airband reception</span></li>
-	</ul>
-</section>
-
-<section class="wrap home-section home-help" aria-label="Flashing and recovery">
-	<div class="setup-card">
-		<h2>DM-32UV update mode</h2>
-		<ol>
-			<li>Switch the radio off and connect the programming cable to the computer.</li>
-			<li>Hold PTT and SK1 while you switch the radio on.</li>
-			<li>A green LED means the radio is in update mode.</li>
-		</ol>
-		<p class="small muted">The flasher tells you what to do with the radio at each step. Usually switching it off and on when asked is enough; update mode is the factory loader&#x27;s fallback route.</p>
+	<div class="bx-card bx-flat">
+		<h2>Before you start</h2>
+		<p>This is experimental firmware. Keep the backup the flasher offers, and transmit only where your license allows.</p>
+		<p><a href="https://github.com/w5adh/W5ADH-2/issues">Report a problem</a></p>
 	</div>
-	<div class="setup-card">
-		<h2>Where the AMBE codec comes from</h2>
-		<p class="muted">This site only hosts the firmware image without the AMBE codec (proprietary to DVSI). The flasher takes the codec from your radio&#x27;s memory (read during the backup) or from the original Baofeng firmware file you pick, and merges it with the image inside the browser. The codec is never uploaded to any server or distributed here.</p>
-		<p class="notice warn"><strong>Experimental firmware.</strong> Keep the recovery backup the flasher offers. YSF voice changes have been tested in software and still need an on-air check.</p>
-	</div>
-	<details class="project-credits">
+	<details class="bx-card bx-flat bx-credits">
 		<summary>Credits</summary>
 		<ul>
-			<li><a href="https://github.com/w5adh/W5ADH-2">W5ADH Bubble</a> — the Bubble UI and Visual styles, by W5ADH.</li>
-			<li><a href="https://github.com/donttellmeimcute/dm32-web-cps-flasher">DM32 Web CPS &amp; Flasher</a> — the flasher this site is forked from, by Roz (lyra XE1POC).</li>
-			<li><a href="https://github.com/radiofoundry/radiofoundry">RadioFoundry</a> — the original web flasher and codeplug editor (MIT, The RadioFoundry Authors).</li>
-			<li><a href="https://github.com/tylerwatt12/Open25-DM32">Open25-DM32</a> — the firmware base (GPL-3.0).</li>
-			<li><a href="https://github.com/donttellmeimcute/DM32-nxdn-p25">DM32-nxdn-p25 (lyra XE1POC)</a> — the P25 and NXDN derivative, and this adaptation of the site.</li>
+			<li><a href="https://github.com/w5adh/W5ADH-2">W5ADH Bubble</a>: the Bubble UI and Visual styles, by W5ADH.</li>
+			<li><a href="https://github.com/donttellmeimcute/dm32-web-cps-flasher">DM32 Web CPS &amp; Flasher</a>: the flasher this site is built on, by Roz (lyra XE1POC).</li>
+			<li><a href="https://github.com/donttellmeimcute/DM32-nxdn-p25">DM32-nxdn-p25</a>: the P25 and NXDN firmware, by Roz (lyra XE1POC).</li>
+			<li><a href="https://github.com/radiofoundry/radiofoundry">RadioFoundry</a>: the original firmware, flasher and codeplug editor (MIT, The RadioFoundry Authors).</li>
+			<li><a href="https://github.com/tylerwatt12/Open25-DM32">Open25-DM32</a> by tylerwatt12 (GPL-3.0).</li>
 		</ul>
 	</details>
 </section>
 
 </main>
 <footer class="site-footer">
-	
 	<div class="wrap footer-row">
-		<p>Site MIT (The RadioFoundry Authors) · firmware GPL-3.0-or-later · <a href="https://github.com/w5adh/W5ADH-2">Firmware source</a> · <a href="https://github.com/w5adh/w5adh-flasher">Site source</a></p>
-
+		<p>Site MIT · firmware GPL-3.0-or-later · <a href="https://github.com/w5adh/W5ADH-2">Firmware source</a> · <a href="https://github.com/w5adh/w5adh-flasher">Site source</a></p>
 		<p class="build-stamp"><a href="https://github.com/w5adh/W5ADH-2/commits/main">Changelog</a> · W5ADH Bubble 2026.12.14-de6132ab · <time datetime="2026-12-14T01:15Z">2026-12-14 01:15 UTC</time></p>
 	</div>
 </footer>
-<script type="module" src="../static/js/site.js?v=20261118r1"></script>
-
-<script type="module" src="../static/js/pwa.js?v=d48f1f6a34"></script>
+<script>
+{
+	// The firmware's own palettes (custom-ui.patch, cu_pal): bubble, text, selected bubble, text on it, outline
+	const S = [
+		["Custom", "#3a3a39", "#c9bf9f", "#c9bf9f", "#23231f"],
+		["Custom Tan", "#c9bf9f", "#3a3a39", "#3a3a39", "#c9bf9f"],
+		["Custom Olive", "#464e24", "#c9bf9f", "#c9bf9f", "#23231f"],
+		["Custom Navy", "#1b2a5c", "#ffffff", "#e8731a", "#ffffff"],
+		["Custom Dark", "#1f1f1e", "#ffffff", "#e8a028", "#1a1a19"],
+		["Custom Purple", "#3a1f5c", "#ff9ecb", "#ff9ecb", "#2a1245"],
+		["Custom Blue", "#1b2a5c", "#9fd3ff", "#9fd3ff", "#10204a"],
+		["Custom Gray", "#686868", "#ffe14d", "#ffe14d", "#262626"],
+		["Custom Green", "#22a322", "#ffffff", "#ffffff", "#0d3b0d"],
+		["Custom Light Blue", "#9fd3ff", "#08080a", "#08080a", "#9fd3ff", "#9fd3ff"],
+		["Red, White and Blue", "#14285a", "#ffffff", "#d22030", "#ffffff"],
+		["Oklahoma", "#841617", "#fdf9d8", "#fdf9d8", "#4d0b0c"],
+		["Matrix", "#000008", "#1fd63a", "#1fd63a", "#08080a", "#1fd63a", 1],
+		["Redline", "#000008", "#ff2a1f", "#ff2a1f", "#08080a", "#ff2a1f", 1],
+	];
+	const screen = document.getElementById("screen"), label = document.getElementById("style-name"), sw = document.getElementById("swatches");
+	sw.innerHTML = S.map(([n, box, tx, sel, ink, line, out], i) =>
+		`<button type="button" class="bx-sw" data-i="${i}" aria-pressed="false" style="--box:${box};--tx:${tx};--sel:${sel};--ink:${ink};--line:${out ? line : "transparent"}">` +
+		`<span class="bx-chip"><i></i><i class="s"></i></span><span>${n}</span></button>`).join("");
+	let cur = 0, timer;
+	const show = (i) => {
+		cur = i;
+		const [n, box, tx, sel, ink, line, out] = S[i];
+		Object.entries({ "--box": box, "--tx": tx, "--sel": sel, "--ink": ink, "--line": out ? line : "transparent", "--sel-line": line && !out ? line : "transparent" })
+			.forEach(([k, v]) => screen.style.setProperty(k, v));
+		label.textContent = n;
+		sw.querySelectorAll(".bx-sw").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
+	};
+	sw.addEventListener("click", (e) => {
+		const b = e.target.closest(".bx-sw"); if (!b) return;
+		clearInterval(timer); show(+b.dataset.i);
+		screen.scrollIntoView({ block: "nearest", behavior: "smooth" });
+	});
+	show(0);
+	if (!matchMedia("(prefers-reduced-motion: reduce)").matches) timer = setInterval(() => show((cur + 1) % S.length), 2600);
+	const nav = document.getElementById("site-nav"), tog = document.querySelector(".nav-toggle");
+	tog.addEventListener("click", () => { const o = nav.classList.toggle("open"); tog.setAttribute("aria-expanded", String(o)); });
+}
+</script>
 </body>
 </html>
