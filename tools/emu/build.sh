@@ -26,7 +26,8 @@ if [ "${CC:-}" = gcc ]; then
 	LINE=$(printf '%s' "$LINE" | sed -e 's|@OUT@|'"$OUT"'/emu|')
 	eval "$LINE -lm"
 else
-	LINE=$(printf '%s' "$LINE" | sed -e 's|^[^ ]* |emcc |' -e 's|@OUT@|'"$OUT"'/emu.mjs|')
+	# no zlib for the browser: its one function the simulator uses, crc32, from tools/emu/zlib
+	LINE=$(printf '%s' "$LINE" | sed -e 's|^[^ ]* |emcc -I'"$HERE"'/zlib |' -e 's|@OUT@|'"$OUT"'/emu.mjs '"$HERE"'/zlib/emu_zlib.c|')
 	eval "$LINE -O2 -sMODULARIZE=1 -sEXPORT_ES6=1 -sEXPORT_NAME=createEmu -sENVIRONMENT=web,node \
 		-sALLOW_MEMORY_GROWTH=1 -sTOTAL_STACK=1048576 \
 		-sEXPORTED_FUNCTIONS=_emu_start,_emu_run,_emu_style,_emu_frame,_emu_width,_emu_height,_emu_error,_malloc,_free \
