@@ -186,3 +186,18 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 	.bx-release { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) { .bx-screen * { transition: none; } }
+
+/* the flasher's heading: the selected radio's Bubble screen (static/js/bubble-screen.js) */
+.bx-screen .hrd { fill: var(--heard); }
+.bx-screen .tanf { fill: var(--tx); }
+.bx-head { display: grid; justify-items: center; align-content: center; gap: 22px; padding-block: 24px; }
+.bx-head .bx-screen { width: auto; max-width: 100%; }
+.bx-head .bx-tall { height: 260px; }
+.bx-head .bx-wide { width: 300px; height: auto; }
+.bx-head figcaption { display: grid; justify-items: center; gap: 0; text-align: center; }
+.bx-head .bx-style { font-weight: 700; color: var(--text); }
+.bx-head .bx-model { font-size: .82rem; color: var(--faint); }
+.page-head.compact .bx-head { gap: 16px; padding-block: 12px; }
+.page-head.compact .bx-head .bx-tall { height: 170px; }
+.page-head.compact .bx-head .bx-wide { width: 210px; }
+@media (max-width: 600px) { .page-head .bx-head { display: none; } }

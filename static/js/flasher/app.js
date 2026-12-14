@@ -815,6 +815,8 @@ function render() {
 	trail.sync(S.task ? `${S.task}/${S.step}` : "");
 	app.replaceChildren();
 	document.querySelector(".page-head")?.classList.toggle("compact", !!S.task);
+	// the Bubble screen on the heading follows the radio being installed (static/js/bubble-screen.js)
+	document.dispatchEvent(new CustomEvent("bubble:radio", { detail: S.radio }));
 	if (!S.task) return app.append(...[versionBanner() || betaNotice(), startView()].filter(Boolean));
 	const steps = stepsFor();
 	const label = (s) => (S.radio && backend().stepLabel?.(s, S.task)) || s;
@@ -3294,7 +3296,7 @@ async function main() {
 		simRadio.backup = { ...simRadio.backup, spi_size: 0x400000 };
 	}
 	S.backupParts = [];
-	const m = location.hash.match(/radio=(\w+)/);
+	const m = location.hash.match(/radio=([\w-]+)/);
 	const r = m && S.data.radios.find((x) => x.id === m[1]);
 	// #update: the Update task (the Codeplug Editor's Update Firmware button)
 	if (/(?:^#|&)update(?:&|$)/.test(location.hash)) {
