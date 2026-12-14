@@ -271,3 +271,8 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 	.bx-emu-screen.wide { width: min(320px, 78vw); height: auto; }
 	.bx-emu-controls { width: 100%; }
 }
+
+/* Capsule logo in the header */
+.brand { gap: 10px; }
+.brand-logo { display: block; height: 30px; width: auto; }
+.brand-logo + b { align-self: center; }
