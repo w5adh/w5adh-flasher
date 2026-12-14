@@ -268,3 +268,8 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 .bx-emu-style { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: .85rem; color: var(--muted); }
 .bx-emu-style select { font-size: 16px; }
 .bx-emu-box .bx-emu-small { text-align: center; max-width: 60ch; }
+
+/* Capsule logo in the header */
+.brand { gap: 10px; }
+.brand-logo { display: block; height: 30px; width: auto; }
+.brand-logo + b { align-self: center; }
