@@ -37,6 +37,9 @@ export function moduleMissingDependency(id, omitted) {
 
 export const moduleEnabled = (id, omitted) => !omitted.has(id) && !moduleMissingDependency(id, omitted);
 export const isStandardPreset = (id) => ["p25-phase2", "full", "multimode", "dmr-fm"].includes(id);
+// Capsule in Spanish (W5ADH-2 tools/build_current.py --language es): Full's features with Spanish in place of English. A
+// preset of its own, never a match for the Custom module picker, which is English
+export const isLanguagePreset = (id) => id === "es";
 
 export const isPhase2Release = (release) => release?.variant === "p25-phase2" &&
 	["dm32", "dm36"].includes(release.board) && featureSet(release.features).has("P25_PHASE2");
