@@ -1,5 +1,7 @@
 # SPDX-License-Identifier: MIT
-# Installs the latest W5ADH Bubble release from w5adh/W5ADH-2 on this site. Every image is checked against the
+# Installs the newest W5ADH Bubble releases from w5adh/W5ADH-2 on this site: the newest one with the DM-32UV image
+# (tagged v<version>, firmware.yml there) and the newest one with the MD-380 / MD-UV380 images (tagged tyt-v<version>,
+# tyt.yml there), each on its own. Every image is checked against the
 # release's SHA256SUMS and its manifest, and refused if it carries or reaches the AMBE codec (tools/set_firmware.py for
 # the DM-32UV, tools/set_tyt_firmware.py for the MD-380 and MD-UV380). Then the change is committed and GitHub Pages
 # serves it. Runs every 30 minutes, by hand (Actions > Sync firmware), or when W5ADH-2 sends a "firmware" dispatch.
@@ -38,54 +40,67 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Latest firmware release
+      - name: Newest releases
         id: latest
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -eu
-          if ! gh api "repos/$FIRMWARE_REPO/releases/latest" > "$RUNNER_TEMP/release.json"; then
-            echo "No published release in $FIRMWARE_REPO yet"; echo "new=false" >> "$GITHUB_OUTPUT"; exit 0
-          fi
-          TAG=$(jq -er '.tag_name' "$RUNNER_TEMP/release.json")
-          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-          if [ -f data/w5adh-release.txt ] && [ "$(cat data/w5adh-release.txt)" = "$TAG" ]; then
-            echo "new=false" >> "$GITHUB_OUTPUT"
-          else
-            echo "new=true" >> "$GITHUB_OUTPUT"
-          fi
+          gh api "repos/$FIRMWARE_REPO/releases?per_page=30" > "$RUNNER_TEMP/releases.json"
+          # the newest published release of each kind: one with the DM-32UV Full manifest, one with a TYT manifest
+          DM32=$(jq -r '[.[] | select(.draft | not) | select(.tag_name | startswith("v")) | select(.tag_name as $t | any(.assets[]; .name == ("rfoundry-dm32-" + ($t | ltrimstr("v")) + ".json")))] | max_by(.created_at) | .tag_name // ""' "$RUNNER_TEMP/releases.json")
+          TYT=$(jq -r '[.[] | select(.draft | not) | select(any(.assets[]; .name | test("^rfoundry-(md380|mduv380)-.*\\.json$")))] | max_by(.created_at) | .tag_name // ""' "$RUNNER_TEMP/releases.json")
+          HAVE_DM32=$(cat data/w5adh-release.txt 2>/dev/null || true)
+          HAVE_TYT=$(cat data/w5adh-tyt-release.txt 2>/dev/null || true)
+          echo "dm32=$([ -n "$DM32" ] && [ "$DM32" != "$HAVE_DM32" ] && echo "$DM32" || true)" >> "$GITHUB_OUTPUT"
+          echo "tyt=$([ -n "$TYT" ] && [ "$TYT" != "$HAVE_TYT" ] && echo "$TYT" || true)" >> "$GITHUB_OUTPUT"
+          echo "DM-32UV: newest $DM32, on the site $HAVE_DM32 | TYT: newest $TYT, on the site $HAVE_TYT"
 
-      - name: Install it
-        if: steps.latest.outputs.new == 'true'
+      - name: Install the DM-32UV image
+        if: steps.latest.outputs.dm32 != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.latest.outputs.tag }}
+          TAG: ${{ steps.latest.outputs.dm32 }}
         run: |
           set -eu
-          FW="$RUNNER_TEMP/fw"; mkdir -p "$FW"; cd "$FW"
+          FW="$RUNNER_TEMP/dm32"; mkdir -p "$FW"; cd "$FW"
           gh release download "$TAG" --repo "$FIRMWARE_REPO" --pattern SHA256SUMS \
-            --pattern "rfoundry-*.bin" --pattern "rfoundry-*.json" --pattern dm32-codeplug-editor.zip --skip-existing
-          # Check only the files that came down; SHA256SUMS may list ones this site doesn't use
+            --pattern "rfoundry-dm32-*.bin" --pattern "rfoundry-dm32-*.json" --pattern dm32-codeplug-editor.zip
           sha256sum -c --ignore-missing SHA256SUMS
           cd "$GITHUB_WORKSPACE"
           VERSION="${TAG#v}"
-          if [ -f "$FW/rfoundry-dm32-$VERSION.json" ]; then
-            python3 tools/set_firmware.py "$FW"/rfoundry-dm32-*.json
-            if [ -f "$FW/dm32-codeplug-editor.zip" ]; then
-              DIGEST="sha256:$(sha256sum "$FW/dm32-codeplug-editor.zip" | cut -d' ' -f1)"
-              python3 generator/p25_data.py . || true
-              python3 tools/sync_cps.py "$FW/dm32-codeplug-editor.zip" "$VERSION" "$DIGEST"
-              python3 tools/offline_zip.py
-            fi
-          else
-            echo "No DM-32UV Full image (rfoundry-dm32-$VERSION.json) in $TAG: keeping the current DM-32UV firmware"
+          python3 tools/set_firmware.py "$FW"/rfoundry-dm32-*.json
+          if [ -f "$FW/dm32-codeplug-editor.zip" ]; then
+            DIGEST="sha256:$(sha256sum "$FW/dm32-codeplug-editor.zip" | cut -d' ' -f1)"
+            python3 generator/p25_data.py . || true
+            python3 tools/sync_cps.py "$FW/dm32-codeplug-editor.zip" "$VERSION" "$DIGEST"
+            python3 tools/offline_zip.py
           fi
-          python3 tools/set_tyt_firmware.py "$FW"
-          python3 tools/make_pwa.py --worker-only || true
           echo "$TAG" > data/w5adh-release.txt
+
+      - name: Install the MD-380 and MD-UV380 images
+        if: steps.latest.outputs.tyt != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.latest.outputs.tyt }}
+        run: |
+          set -eu
+          FW="$RUNNER_TEMP/tyt"; mkdir -p "$FW"; cd "$FW"
+          gh release download "$TAG" --repo "$FIRMWARE_REPO" --pattern SHA256SUMS \
+            --pattern "rfoundry-md380-*" --pattern "rfoundry-mduv380-*"
+          sha256sum -c --ignore-missing SHA256SUMS
+          cd "$GITHUB_WORKSPACE"
+          python3 tools/set_tyt_firmware.py "$FW"
+          echo "$TAG" > data/w5adh-tyt-release.txt
+
+      - name: Commit
+        if: steps.latest.outputs.dm32 != '' || steps.latest.outputs.tyt != ''
+        run: |
+          set -eu
+          python3 tools/make_pwa.py --worker-only || true
           git add -A firmware data static/cps sw.js downloads
           git add -u -- "*.html"
           if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
           git -c user.name="github-actions[bot]" -c user.email="41898900+github-actions[bot]@users.noreply.github.com" \
-            commit -m "Firmware from $FIRMWARE_REPO $TAG"
+            commit -m "Firmware from $FIRMWARE_REPO ${{ steps.latest.outputs.dm32 }} ${{ steps.latest.outputs.tyt }}"
           git push origin HEAD:main
