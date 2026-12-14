@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="../static/img/favicon-w5adh.png?v=4">
 <link rel="stylesheet" href="../static/css/tokens.css?v=c5918d4d68">
 <link rel="stylesheet" href="../static/css/site.css?v=6276ed067d">
-<link rel="stylesheet" href="../static/css/bubble.css?v=13">
+<link rel="stylesheet" href="../static/css/bubble.css?v=14">
 <script>try{var t=localStorage.getItem("rfoundry-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="page-bubble" data-root="../" data-home="../en/" data-gl-more="More">
@@ -47,7 +47,6 @@
 			<p class="bx-pill">DM-32UV · MD-380 · MD-UV380</p>
 			<h1>Your radio,<br>only better.</h1>
 			<p class="bx-lead">Capsule puts every menu option in its own rounded bubble, in fourteen color styles you switch on the radio. Install it from this page over your programming cable. Nothing leaves your computer.</p>
-			<p class="bx-count" id="capsule-count" hidden></p>
 			<div class="bx-actions">
 				<a class="bx-btn bx-btn-main" href="../en/flash/index.html">Install firmware</a>
 				<a class="bx-btn" href="#styles">See the styles</a>
@@ -230,14 +229,6 @@
 	const RADIOS = [["dm32", "DM-32UV"], ["md380-uhf", "MD-380"], ["mduv390-5w", "MD-UV380"]];
 	const list = document.getElementById("modes-list"), lead = document.getElementById("modes-lead");
 	const esc = (v) => String(v).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-	// Radios flashed with Capsule, from the install counter (tools/counter), once data/site.json names it
-	fetch("../data/site.json").then((r) => r.json()).then((site) => site.counter_url &&
-		fetch(new URL("count", site.counter_url)).then((r) => r.json()).then(({ installs }) => {
-			const el = document.getElementById("capsule-count");
-			if (!el || !Number.isFinite(installs) || installs < 1) return;
-			el.innerHTML = `<strong>${installs.toLocaleString("en-US")}</strong> radio${installs === 1 ? "" : "s"} flashed with Capsule`;
-			el.hidden = false;
-		})).catch(() => {});
 	fetch("../data/releases.json").then((r) => r.json()).then(({ releases }) => {
 		const feats = Object.fromEntries(RADIOS.map(([id]) => {
 			const r = releases.find((e) => e.board === id && (e.variant || "full") === "full");
@@ -258,5 +249,6 @@
 	}).catch(() => { list.innerHTML = ""; });
 }
 </script>
+<script type="module" src="../static/js/counter.js?v=b0d3015a4d"></script>
 </body>
 </html>
