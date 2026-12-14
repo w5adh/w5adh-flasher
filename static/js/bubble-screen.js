@@ -19,7 +19,7 @@ export const STYLES = [
 	["Gray", "#686868", "#ffe14d", "#969478", "#ffe14d", "#22a322", "#23231f"],
 	["Green", "#22a322", "#ffffff", "#6ebe6e", "#ffffff", "#000000", "#ffffff"],
 	["Light Blue", "#9fd3ff", "#08080a", "#6e96b9", "#9fd3ff", "#22a322", "#23231f"],
-	["Red, White and Blue", "#14285a", "#ffffff", "#6473aa", "#ffffff", "#22a322", "#23231f"],
+	["Red White Blue", "#14285a", "#ffffff", "#6473aa", "#ffffff", "#22a322", "#23231f"],
 	["Oklahoma", "#841617", "#fdf9d8", "#b06e68", "#fdf9d8", "#22a322", "#23231f"],
 	["Matrix", "#000008", "#1fd63a", "#0e5a1c", "#1fd63a", "#ffffff", "#08080a", "#1fd63a"],
 	["Redline", "#000008", "#ff2a1f", "#641410", "#ff2a1f", "#22a322", "#23231f", "#ff2a1f"],
