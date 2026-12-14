@@ -131,7 +131,8 @@ if (head) {
 const strip = document.querySelector("[data-bubble-shots]");
 if (strip) {
 	const base = new URL("../../", import.meta.url);
-	const shots = fetch(new URL("static/img/shots/shots.json", base)).then((r) => r.json()).then((d) => d.boards).catch(() => ({}));
+	const shots = fetch(new URL("static/img/shots/shots.json", base), { cache: "no-cache" })	// never a stale list: its image addresses change with the images
+	.then((r) => r.json()).then((d) => d.boards).catch(() => ({}));
 	let shownBoard;
 	const fill = async (radio) => {
 		const board = radio?.flash?.board || strip.dataset.bubbleShots;
