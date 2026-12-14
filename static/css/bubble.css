@@ -113,26 +113,26 @@ code { background: #1e1e1e; color: var(--text); }
 .bx-btn-main:hover { background: #ddd3b4; }
 .bx-note { margin: 0; color: var(--faint); font-size: .85rem; }
 
-/* the radio screen: 240 x 320 like the DM-32UV, every row its own bubble */
+/* the radio screen: the DM-32UV's 240 x 320 home screen, drawn as cu_home() draws it */
 .bx-device { margin: 0; justify-self: center; width: min(100%, 300px); }
 .bx-screen {
-	--box: #3a3a39; --tx: #c9bf9f; --sel: #c9bf9f; --ink: #23231f; --line: transparent; --sel-line: transparent;
-	aspect-ratio: 3 / 4; display: flex; flex-direction: column; gap: 5px; padding: 6px; background: #000;
-	border-radius: 18px; outline: 10px solid #1b1b1b; box-shadow: 0 0 0 11px #2c2c2c, 0 30px 60px -20px rgb(201 191 159 / 25%);
-	font-size: clamp(.72rem, 2.6vw, .88rem); line-height: 1.2;
+	--box: #3a3a39; --tx: #c9bf9f; --dim: #69665a; --heard: #c9bf9f; --rx: #22a322; --rxink: #23231f; --line: transparent;
+	display: block; width: 100%; height: auto; border-radius: 6px;
+	outline: 12px solid #161616; box-shadow: 0 0 0 13px #2c2c2c, 0 30px 60px -20px rgb(201 191 159 / 25%);
 }
-.bx-screen * { transition: background-color .35s, color .35s, box-shadow .35s; }
-.bx-b { display: flex; align-items: center; gap: 6px; padding: 5px 10px; border-radius: 10px; background: var(--box); color: var(--tx); font-weight: 700; box-shadow: inset 0 0 0 1.5px var(--line); min-height: 26px; }
-.bx-row { display: flex; gap: 5px; }
-.bx-grow { flex: 1; }
-.bx-chan { flex-direction: column; align-items: flex-start; gap: 0; padding-block: 6px; flex: 1.6; justify-content: center; }
-.bx-chan strong { font-size: 1.9em; line-height: 1.05; letter-spacing: .02em; }
-.bx-chan small { font-size: .82em; opacity: .8; font-weight: 600; }
-.bx-rx { background: var(--rx); color: #fff; box-shadow: none; }
-.bx-tag { padding: 0 6px; border-radius: 6px; background: #fff; color: var(--rx); font-size: .8em; }
-.bx-sel { background: var(--sel); color: var(--ink); box-shadow: inset 0 0 0 2px var(--sel-line); }
-.bx-bar { margin-top: auto; }
-.bx-bar .bx-b { justify-content: center; min-width: 3.4em; }
+.bx-screen text { font-family: "Saira Semi Condensed", "Arial Narrow", sans-serif; font-weight: 700; }
+.bx-screen .bub { fill: var(--box); stroke: var(--line); stroke-width: 2; }
+.bx-screen .boxf { fill: var(--box); }
+.bx-screen .tan, .bx-screen .tanf, .bx-screen .sig rect { fill: var(--tx); }
+.bx-screen .sig .off { fill: var(--dim); }
+.bx-screen .rxf { fill: var(--rx); }
+.bx-screen .rxi { fill: var(--rxink); }
+.bx-screen .rxc { fill: var(--rx); }
+.bx-screen .dimf { fill: var(--dim); }
+.bx-screen .heard text { fill: var(--heard); }
+.bx-screen .t11 { font-size: 11px; } .bx-screen .t13, .bx-screen .heard { font-size: 13px; } .bx-screen .t14 { font-size: 14px; }
+.bx-screen .t16 { font-size: 16px; } .bx-screen .t44 { font-size: 44px; }
+.bx-screen * { transition: fill .35s, stroke .35s; }
 .bx-device figcaption { display: grid; justify-items: center; gap: 2px; margin-top: 26px; text-align: center; }
 #style-name { font-weight: 700; font-size: 1.15rem; color: var(--text); }
 .bx-hint { color: var(--faint); font-size: .82rem; }
