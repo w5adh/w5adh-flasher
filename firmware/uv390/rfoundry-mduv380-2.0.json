@@ -2,18 +2,18 @@
   "format": "rfoundry-release/1",
   "board": "mduv380",
   "board_name": "TYT MD-UV380",
-  "version": "2026.12.14-ea44529f",
-  "git": "ea44529f",
-  "git_full": "ea44529fbe953940e44799d54cafe6779e68e6f5",
+  "version": "2.0",
+  "git": "4477c3d4",
+  "git_full": "4477c3d479f82ccadd171c5cfb5804eaf0e2414c",
   "image": {
-    "file": "rfoundry-mduv380-2026.12.14-ea44529f.bin",
-    "size": 728080,
-    "sha256": "5a8ff1395647241b23e15833b18d895fecf69d3df557c7d7948c17ac6a8ae3ce"
+    "file": "rfoundry-mduv380-2.0.bin",
+    "size": 728136,
+    "sha256": "db0782dfb3113516b9fb76c58b92591690bfd382ae2a0d714aa072949005f5f5"
   },
   "ranges": [
     {
       "addr": "0x0800C000",
-      "size": 728080
+      "size": 728136
     }
   ],
   "sectors": [
@@ -348,7 +348,7 @@
   "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) 13.3.1 20240614",
   "variant": "full",
   "off": "VOICE_CAPTURE,NET_PPP,DEBUGLINK_DMRIP,BACKLIGHT_TEST,FONT_AA,LANG_IT,LANG_FR,LANG_ZH,CJK_GLYPHS,LANG_DEFAULT_ES,LANG_DEFAULT_IT,LANG_DEFAULT_FR,LANG_DEFAULT_ZH,AUDIO_PROBE,APRS_IGATE,SATELLITE_TLE,AIR_RAW",
-  "git_time": 1797239974,
+  "git_time": 1797240516,
   "build_options": {
     "POWER": "5w"
   }
