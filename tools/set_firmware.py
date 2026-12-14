@@ -45,7 +45,7 @@ def read_release(man_path):
 		sys.exit("refused: %s would carry or reach the codec" % name)
 	base = name[:-len(".bin")]
 	# The same entry shape as site/rfoundrysite/build.py release_list().
-	entry = {"board": "dm32", "variant": m.get("variant", "full"), "version": m["version"], "name": "W5ADH Bubble " + m["version"], "git": m.get("git"),
+	entry = {"board": "dm32", "variant": m.get("variant", "full"), "version": m["version"], "name": "Capsule " + m["version"], "git": m.get("git"),
 		 "git_time": m.get("git_time"), "features": m.get("features", ""), "off": m.get("off"),
 		 "image": "firmware/dm32/" + name, "manifest": "firmware/dm32/%s.json" % base,
 		 "size": len(image), "sha256": sha}
@@ -121,7 +121,7 @@ def stamp_home(text, root, entry):
 def stamp_pages(entry):
 	version = entry["version"]
 	when = datetime.datetime.fromtimestamp(entry["git_time"] or 0, datetime.timezone.utc)
-	stamp = ' · W5ADH Bubble %s · <time datetime="%s">%s</time></p>' % (
+	stamp = ' · Capsule %s · <time datetime="%s">%s</time></p>' % (
 		html.escape(version), when.strftime("%Y-%m-%dT%H:%MZ"), when.strftime("%Y-%m-%d %H:%M UTC"))
 	count = 0
 	for page in PAGES:

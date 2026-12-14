@@ -1,9 +1,9 @@
-W5ADH Bubble Flasher
+Capsule Flasher
 https://github.com/w5adh/w5adh-flasher
 
 Forked in 2026 by W5ADH from DM32 Web CPS & Flasher by lyra XE1POC (Roz),
-https://github.com/donttellmeimcute/dm32-web-cps-flasher (MIT). Changes: W5ADH Bubble branding and theme; limited to
-the Baofeng DM-32UV, TYT MD-380 (UHF) and TYT MD-UV380 / MD-UV390 (5 W); installs W5ADH Bubble images synced from
+https://github.com/donttellmeimcute/dm32-web-cps-flasher (MIT). Changes: Capsule branding and theme; limited to
+the Baofeng DM-32UV, TYT MD-380 (UHF) and TYT MD-UV380 / MD-UV390 (5 W); installs Capsule images synced from
 https://github.com/w5adh/W5ADH-2; donation links and the visit counter removed. Every file keeps its SPDX header.
 The notices of the original site follow unchanged.
 
