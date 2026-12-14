@@ -2,18 +2,18 @@
   "format": "rfoundry-release/1",
   "board": "mduv380",
   "board_name": "TYT MD-UV380",
-  "version": "uv390-7a2fdd90",
-  "git": "7a2fdd90",
-  "git_full": "7a2fdd90d974f0052e7933f8225a2390a65be881",
+  "version": "2026.12.14-dd35ee19",
+  "git": "dd35ee19",
+  "git_full": "dd35ee19e198cefb82b540bb03505648bdcc2933",
   "image": {
-    "file": "rfoundry-mduv380-uv390-7a2fdd90.bin",
-    "size": 725832,
-    "sha256": "dc63a98e3a783c9159a7cab9926ddd2f1d9c3c1850c176a00f809dc72bc6d4c0"
+    "file": "rfoundry-mduv380-2026.12.14-dd35ee19.bin",
+    "size": 724660,
+    "sha256": "192f088b804e9271211d2690c3098b39127259e3b015a4f79a481e479bc544ed"
   },
   "ranges": [
     {
       "addr": "0x0800C000",
-      "size": 725832
+      "size": 724660
     }
   ],
   "sectors": [
@@ -174,6 +174,14 @@
         "size": 75558
       },
       {
+        "addr": "0x080EF6D8",
+        "size": 62614
+      },
+      {
+        "addr": "0x080DCFF0",
+        "size": 75494
+      },
+      {
         "addr": "0x080ECA9C",
         "size": 62630
       },
@@ -242,6 +250,18 @@
         "size": 62398
       },
       {
+        "addr": "0x080E2814",
+        "size": 75442
+      },
+      {
+        "addr": "0x080C0000",
+        "size": 62350
+      },
+      {
+        "addr": "0x080E5CE8",
+        "size": 75482
+      },
+      {
         "addr": "0x080E322C",
         "size": 75562
       },
@@ -255,15 +275,31 @@
       },
       {
         "addr": "0x080C0000",
+        "size": 62374
+      },
+      {
+        "addr": "0x080E82A8",
+        "size": 75642
+      },
+      {
+        "addr": "0x080E8A74",
+        "size": 75746
+      },
+      {
+        "addr": "0x080EA9A0",
+        "size": 62394
+      },
+      {
+        "addr": "0x080D9BDC",
+        "size": 69060
+      },
+      {
+        "addr": "0x080C0000",
         "size": 62386
       },
       {
         "addr": "0x080E396C",
         "size": 75658
-      },
-      {
-        "addr": "0x080C0000",
-        "size": 62374
       },
       {
         "addr": "0x080E6774",
@@ -302,21 +338,17 @@
         "size": 75818
       },
       {
-        "addr": "0x080C0000",
-        "size": 62350
-      },
-      {
         "addr": "0x080E8CB4",
         "size": 75826
       }
     ],
     "keep_supported": true
   },
-  "features": "FM,SUBTONE,DMR,DMR_CRC_DIAG,DMR_PRIVACY,DMR_TALKER_ALIAS,DMR_GPS,DMR_SMS,DMR_TMS,DMR_ARS,DMR_LRRP,DMR_SIGNALING,DMR_EMERGENCY,DMR_ROAMING,DMR_TRUNK,DMR_TRUNK_TX,DMR_TRUNK_SUPL,DMR_TRUNK_GW,ZONE_SHARE,DMR_UDP_COMPRESS,IDDB_COMPACT,TASK_STACKS,USB,HOSTLINK,HOTSPOT,DEBUGLINK,CPS_OPENFW,CPS_FAST,VFO,VFO_FM,VFO_DMR,DIAG,LANG_ES,UI_COLOR,UI_SETTINGS,SCAN,DUAL_WATCH,BEEP,FM_TX_TONES,DTMF,RX_EXT,RX_EXT_ON,AIR_AES,VOX,REF_TRIM,BATTERY_SAVE,GPS,STUB_ENTRY,CRASH_LOG,CRASH_SCREEN,CRASH_REPORT,WATCHDOG,APRS,APRS_AFSK,APRS_DMR,APRS_RX,GPS_SKY,GPS_UTM,KEY_ASSIGN,CHANNEL_LIST,CHANNEL_EDIT,ZONE_EDIT,CONTACT_EDIT,VOLUME_BAR,P25,P25_TRUNK,P25_ADP,NXDN,YSF,M17,DSTAR,MDC1200,SIG_TONES,TALKAROUND,DSTAR_TX_EQ,MONITOR_SCAN,CW,AUTO_DIGITAL,SATELLITE_TLE,HOTSPOT_M17",
-  "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 14.3.Rel1 (Build arm-14.174)) 14.3.1 20250623",
+  "features": "USB_SERIAL_REQUEST,FM,SUBTONE,DMR,DMR_PRIVACY,DMR_AES,DMR_TALKER_ALIAS,DMR_GPS,DMR_SMS,DMR_TMS,DMR_ARS,DMR_LRRP,DMR_SIGNALING,DMR_EMERGENCY,DMR_ROAMING,DMR_TRUNK,DMR_TRUNK_TX,DMR_TRUNK_SUPL,DMR_TRUNK_GW,DMR_IP_GATEWAY,ZONE_SHARE,DMR_UDP_COMPRESS,NET_TCP,NET_KISS,NET_HTTP,NET_HTTP_GZIP,NET_WEBCTL,NET_RIGCTL,NET_APRSIS,NET_USRP,MDNS,TFTP,TFTP_IDDB,IDDB_COMPACT,DMR_CONTROL_STATION,SNMP,SFR,SFR_DUALPATH_RX,SFR_CWID,TASK_STACKS,USB,HOSTLINK,USB_NETWORK,HOTSPOT,HOTSPOT_SPLIT,DEBUGLINK,DEBUG_MEM,CPS_OPENFW,CPS_FAST,VFO,VFO_FM,VFO_DMR,DIAG,LANG_ES,UI_COLOR,THEME_BUBBLE,UI_SETTINGS,SCAN,DUAL_WATCH,BEEP,SIG_TONES,FM_TX_TONES,DTMF,RX_EXT,VOX,REF_TRIM,BATTERY_SAVE,GPS,STUB_ENTRY,CRASH_LOG,CRASH_SCREEN,CRASH_REPORT,WATCHDOG,SUPPORT_INFO,APRS,APRS_AFSK,APRS_DMR,APRS_RX,GPS_SKY,KEY_ASSIGN,CHANNEL_LIST,CHANNEL_EDIT,ZONE_EDIT,CONTACT_EDIT,VOLUME_BAR,P25,P25_TRUNK,P25_PHASE2,NXDN,NXDN_SCRAMBLER",
+  "toolchain": "/usr/bin/arm-none-eabi-gcc",
   "variant": "full",
-  "off": "USB_SERIAL_REQUEST,TONE_SCAN,VOICE_CAPTURE,DMR_REPLAY,DMR_IP_GATEWAY,NET_TCP,NET_KISS,NET_HTTP,NET_HTTP_GZIP,NET_WEBCTL,NET_RIGCTL,NET_APRSIS,NET_USRP,MDNS,TFTP,TFTP_IDDB,DMR_CONTROL_STATION,SNMP,SFR,SFR_DUALPATH_RX,SFR_CWID,USB_NETWORK,NET_PPP,HOTSPOT_SPLIT,BACKLIGHT_TEST,FONT_AA,LANG_IT,LANG_FR,LANG_DEFAULT_ES,LANG_DEFAULT_IT,LANG_DEFAULT_FR,STARTUP_PIN,DIGITAL_RX_TRIM,AUDIO_PROBE,SPLASH_IMAGE,APRS_IGATE,P25_DES,NXDN_SCRAMBLER,AIR_RAW,UI_KAWAII,M17_HIFI_DEC,RSSI_GRAPH",
-  "git_time": 1797194641,
+  "off": "VOICE_CAPTURE,NET_PPP,DEBUGLINK_DMRIP,BACKLIGHT_TEST,FONT_AA,LANG_IT,LANG_FR,LANG_ZH,CJK_GLYPHS,LANG_DEFAULT_ES,LANG_DEFAULT_IT,LANG_DEFAULT_FR,LANG_DEFAULT_ZH,AUDIO_PROBE,APRS_IGATE,SATELLITE_TLE,AIR_RAW",
+  "git_time": 1797107133,
   "build_options": {
     "POWER": "5w"
   }

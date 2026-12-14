@@ -1,0 +1,5 @@
+W5ADH Bubble firmware, build 2026.12.14-dd35ee19
+(commit dd35ee19e198cefb82b540bb03505648bdcc2933), based on RadioFoundry.
+
+Corresponding source: https://github.com/w5adh/W5ADH-2
+License texts for the parts of this image: ../LICENSES/ and, for the MD-UV380, the files in this folder.

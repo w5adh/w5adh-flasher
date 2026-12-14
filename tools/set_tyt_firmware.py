@@ -27,6 +27,12 @@ TARGETS = (
 	("md380-uhf", "md380", "rfoundry-md380-", "md380-uhf", "TYT MD-380 (UHF)"),
 	("mduv390-5w", "mduv380", "rfoundry-mduv380-", "uv390", "TYT MD-UV380 / MD-UV390 (5 W)"),
 )
+# The build option each radio's flasher entry requires (radios.json flash.fixed_options), and the board_name a build
+# with that option carries. A manifest that leaves the option out gets it only when its board_name proves it.
+OPTIONS = {
+	"md380": ("BAND", "uhf", "TYT MD-380"),
+	"mduv380": ("POWER", "5w", "TYT MD-UV380"),
+}
 
 
 def sha(data):
@@ -46,11 +52,18 @@ def check(man_path, board, sums):
 	m = json.loads(man_path.read_bytes())
 	if m.get("format") != "rfoundry-release/1" or m.get("board") != board:
 		sys.exit("%s is not a %s rfoundry-release/1 manifest" % (man_path.name, board))
-	if m.get("build_options", {}).get("POWER", "5w") != "5w":
-		sys.exit("%s is not a 5 W build" % man_path.name)
+	name_opt, want, board_name = OPTIONS[board]
+	opts = m.get("build_options") or {}
+	if name_opt in opts:
+		if opts[name_opt] != want:
+			sys.exit("%s is a %s=%s build; this site takes %s=%s only" % (man_path.name, name_opt, opts[name_opt], name_opt, want))
+	elif m.get("board_name") == board_name:
+		m["build_options"] = {**opts, name_opt: want}	# the flasher checks the manifest declares it
+	else:
+		sys.exit("%s doesn't say %s=%s, and its board name %r doesn't prove it" % (man_path.name, name_opt, want, m.get("board_name")))
 	name = m["image"]["file"]
 	image = (man_path.parent / name).read_bytes()
-	for fname, data in ((name, image), (man_path.name, man_path.read_bytes())):
+	for fname, data in ((name, image), (man_path.name, man_path.read_bytes())):  # as released
 		if sums.get(fname) != sha(data):
 			sys.exit("SHA256SUMS does not match %s" % fname)
 	if len(image) != m["image"]["size"] or sha(image) != m["image"]["sha256"]:
