@@ -243,3 +243,31 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 .bx-shot figcaption { margin-top: 8px; text-align: center; font-weight: 700; font-size: .88rem; color: var(--text); max-width: 100%; }
 @media (max-width: 600px) { .bx-shot img { height: 200px; } }
 @media (prefers-reduced-motion: no-preference) { .bx-shots-row { scroll-behavior: smooth; } }
+
+/* ---- "Try it before you flash": the emulator panel under the screenshots (static/js/emu.js) ---- */
+.bx-emu-box { margin-block: 10px 28px; padding: 22px 24px; border-radius: var(--radius); background: #111; border: 1px solid var(--border); }
+.bx-emu-box > h2, .bx-emu-intro h2 { margin: 0 0 12px; font-size: 1.3rem; }
+.bx-emu-intro p { color: var(--muted); max-width: 60ch; }
+.bx-emu-small { color: var(--faint); font-size: .82rem; margin: 10px 0 0; }
+.bx-emu { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 24px; align-items: start; }
+.bx-emu-radio { padding: 14px; border-radius: 22px; background: #1b1b1b; box-shadow: 0 0 0 1px #2c2c2c, 0 20px 40px -20px #000; }
+.bx-emu-screen { display: block; image-rendering: pixelated; border-radius: 6px; background: #000; }
+.bx-emu-screen.tall { width: 240px; height: 320px; }
+.bx-emu-screen.wide { width: 320px; height: 256px; }
+.bx-emu-controls { display: grid; gap: 12px; max-width: 360px; }
+.bx-emu-style { display: grid; gap: 4px; font-weight: 700; font-size: .85rem; color: var(--muted); }
+.bx-emu-style select { min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--surface); color: var(--text); font: inherit; font-size: 16px; }
+.bx-emu-keys { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.bx-emu-keys button, .bx-emu-sim button { min-height: 44px; border: 0; border-radius: 999px; background: var(--surface); color: var(--text); font: 700 .95rem/1 var(--font-sans); cursor: pointer; }
+.bx-emu-keys button:hover, .bx-emu-sim button:hover { background: var(--surface-2); }
+.bx-emu-keys button:active { background: var(--text); color: var(--accent-text); }
+.bx-emu-keys button:last-child { grid-column: 2; }
+.bx-emu-ptt { min-height: 52px; border: 0; border-radius: 999px; background: #5a1a17; color: #ffd9d4; font: 700 1rem/1 var(--font-sans); cursor: pointer; touch-action: none; user-select: none; }
+.bx-emu-ptt.on { background: #ff2a1f; color: #fff; }
+.bx-emu-sim { display: flex; flex-wrap: wrap; gap: 6px; }
+.bx-emu-sim button { padding: 0 16px; font-size: .85rem; }
+@media (max-width: 720px) {
+	.bx-emu { grid-template-columns: 1fr; justify-items: center; }
+	.bx-emu-screen.wide { width: min(320px, 78vw); height: auto; }
+	.bx-emu-controls { width: 100%; }
+}

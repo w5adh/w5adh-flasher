@@ -28,7 +28,7 @@ if [ "${CC:-}" = gcc ]; then
 else
 	LINE=$(printf '%s' "$LINE" | sed -e 's|^[^ ]* |emcc |' -e 's|@OUT@|'"$OUT"'/emu.mjs|')
 	eval "$LINE -O2 -sMODULARIZE=1 -sEXPORT_ES6=1 -sEXPORT_NAME=createEmu -sENVIRONMENT=web,node \
-		-sALLOW_MEMORY_GROWTH=1 -sSTACK_SIZE=1048576 \
+		-sALLOW_MEMORY_GROWTH=1 -sTOTAL_STACK=1048576 \
 		-sEXPORTED_FUNCTIONS=_emu_start,_emu_run,_emu_style,_emu_frame,_emu_width,_emu_height,_emu_error,_malloc,_free \
 		-sEXPORTED_RUNTIME_METHODS=ccall,HEAPU8"
 fi
