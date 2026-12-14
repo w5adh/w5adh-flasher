@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MIT
 # Copyright (c) 2026 W5ADH
-"""Point the site at new W5ADH Bubble images for the TYT MD-380 (UHF) and MD-UV380 / MD-UV390 (5 W).
+"""Point the site at new Capsule images for the TYT MD-380 (UHF) and MD-UV380 / MD-UV390 (5 W).
 
     python tools/set_tyt_firmware.py path/to/release-folder
 
@@ -99,7 +99,7 @@ def main(folder):
 		text = json.dumps(m, indent=2) + "\n"
 		(dest / man_path.name).write_text(text, "utf-8")
 		(dest / "SHA256SUMS").write_text("%s  %s\n%s  %s\n" % (sha(image), name, sha(text.encode()), man_path.name), "ascii")
-		entry = {"board": radio, "variant": "full", "version": m["version"], "name": "%s · W5ADH Bubble %s" % (title, m["version"]),
+		entry = {"board": radio, "variant": "full", "version": m["version"], "name": "%s · Capsule %s" % (title, m["version"]),
 			 "git": m.get("git"), "git_time": m.get("git_time"), "features": m.get("features", ""), "off": m.get("off"),
 			 "image": "firmware/%s/%s" % (sub, name), "manifest": "firmware/%s/%s" % (sub, man_path.name),
 			 "size": len(image), "sha256": sha(image)}

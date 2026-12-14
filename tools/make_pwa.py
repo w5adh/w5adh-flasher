@@ -62,9 +62,9 @@ def precache_list():
 
 def manifest(entries):
     doc = {
-        "name": "W5ADH Bubble Flasher",
-        "short_name": "W5ADH Bubble",
-        "description": "Flash W5ADH Bubble firmware on the DM-32UV, MD-380 and MD-UV380, and edit codeplugs in the browser.",
+        "name": "Capsule Flasher",
+        "short_name": "Capsule",
+        "description": "Flash Capsule firmware on the DM-32UV, MD-380 and MD-UV380, and edit codeplugs in the browser.",
         "start_url": "codeplug/",
         "scope": "./",
         "display": "standalone",

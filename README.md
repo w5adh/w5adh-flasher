@@ -1,6 +1,6 @@
-# W5ADH Bubble Flasher
+# Capsule Flasher
 
-Web flasher and codeplug editor for **W5ADH Bubble** firmware: the Bubble UI and its Visual styles
+Web flasher and codeplug editor for **Capsule** firmware: the Bubble UI and its Visual styles
 (Settings → Display → Visual style) on top of the NXDN-P25-DM32 / RadioFoundry firmware.
 
 **Site:** <https://w5adh.github.io/w5adh-flasher/en/> (English; Spanish at the site root)
