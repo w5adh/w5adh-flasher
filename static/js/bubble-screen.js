@@ -125,3 +125,47 @@ if (head) {
 	document.addEventListener("bubble:radio", (e) => show(e.detail));
 	show(null);
 }
+
+// The radio's screenshots (static/img/shots/shots.json, by radios.json flash.board), in a row that scrolls sideways,
+// under the flasher's heading: hidden for a radio that has none
+const strip = document.querySelector("[data-bubble-shots]");
+if (strip) {
+	const base = new URL("../../", import.meta.url);
+	const shots = fetch(new URL("static/img/shots/shots.json", base)).then((r) => r.json()).then((d) => d.boards).catch(() => ({}));
+	let shownBoard;
+	const fill = async (radio) => {
+		const board = radio?.flash?.board || strip.dataset.bubbleShots;
+		if (board === shownBoard) return;
+		shownBoard = board;
+		const list = (await shots)[board] || [];
+		strip.hidden = !list.length;
+		if (!list.length) return strip.replaceChildren();
+		const name = radio?.name || "";
+		const h = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = text; return e; };
+		const head = h("div", "bx-shots-head"), title = h("h2", "", name ? `${name} screens` : "On the radio");
+		const prev = h("button", "bx-shots-btn", "‹"), next = h("button", "bx-shots-btn", "›");
+		prev.type = next.type = "button";
+		prev.setAttribute("aria-label", "Previous screen");
+		next.setAttribute("aria-label", "Next screen");
+		head.append(title, h("span", "bx-shots-note", "Charcoal style, from the firmware's screen simulator"), prev, next);
+		const row = h("div", "bx-shots-row");
+		row.tabIndex = 0;
+		row.setAttribute("aria-label", `${name} screenshots`);
+		for (const s of list) {
+			const fig = h("figure", "bx-shot"), img = document.createElement("img");
+			img.src = new URL(s.src, base).href;
+			img.alt = `${name}: ${s.label}`;
+			img.loading = "lazy";
+			fig.append(img, h("figcaption", "", s.label));
+			row.append(fig);
+		}
+		const step = (dir) => row.scrollBy({ left: dir * (row.firstChild.getBoundingClientRect().width + 14), behavior: "smooth" });
+		prev.onclick = () => step(-1);
+		next.onclick = () => step(1);
+		row.addEventListener("keydown", (e) => { if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); step(e.key === "ArrowLeft" ? -1 : 1); } });
+		strip.replaceChildren(head, row);
+	};
+	document.addEventListener("bubble:radio", (e) => fill(e.detail));
+	fetch(new URL("data/radios.json", base)).then((r) => r.json())
+		.then((d) => { if (!shownBoard) fill(d.radios.find((x) => x.flash.board === strip.dataset.bubbleShots)); }).catch(() => {});
+}

@@ -1,0 +1,116 @@
+{
+ "format": "w5adh-shots/1",
+ "note": "Screens from the firmware UI simulator (RadioFoundry uiSim), Charcoal style",
+ "boards": {
+  "dm32": [
+   {
+    "src": "static/img/shots/dm32/01-single-idle.png",
+    "label": "Single Watch Idle (DMR)"
+   },
+   {
+    "src": "static/img/shots/dm32/02-single-rx.png",
+    "label": "Single Watch Receive (DMR)"
+   },
+   {
+    "src": "static/img/shots/dm32/03-single-tx.png",
+    "label": "Single Watch Transmit (DMR)"
+   },
+   {
+    "src": "static/img/shots/dm32/04-dual-idle.png",
+    "label": "Dual Watch Idle (DMR)"
+   },
+   {
+    "src": "static/img/shots/dm32/05-dual-rx.png",
+    "label": "Dual Watch Receive (DMR)"
+   },
+   {
+    "src": "static/img/shots/dm32/06-dual-tx.png",
+    "label": "Dual Watch Transmit (DMR)"
+   },
+   {
+    "src": "static/img/shots/dm32/07-settings.png",
+    "label": "Settings"
+   },
+   {
+    "src": "static/img/shots/dm32/08-quick.png",
+    "label": "Quick Settings"
+   },
+   {
+    "src": "static/img/shots/dm32/09-broadcast-fm.png",
+    "label": "FM Broadcast Reception"
+   },
+   {
+    "src": "static/img/shots/dm32/10-airband-am.png",
+    "label": "AM Airband Reception"
+   }
+  ],
+  "md380": [
+   {
+    "src": "static/img/shots/tyt/01-single-idle.png",
+    "label": "Single Watch Idle (DMR)"
+   },
+   {
+    "src": "static/img/shots/tyt/02-single-rx.png",
+    "label": "Single Watch Receive (DMR)"
+   },
+   {
+    "src": "static/img/shots/tyt/03-single-tx.png",
+    "label": "Single Watch Transmit (DMR)"
+   },
+   {
+    "src": "static/img/shots/tyt/04-dual-idle.png",
+    "label": "Dual Watch Idle (DMR)"
+   },
+   {
+    "src": "static/img/shots/tyt/05-dual-rx.png",
+    "label": "Dual Watch Receive (DMR)"
+   },
+   {
+    "src": "static/img/shots/tyt/06-dual-tx.png",
+    "label": "Dual Watch Transmit (DMR)"
+   },
+   {
+    "src": "static/img/shots/tyt/07-settings.png",
+    "label": "Settings"
+   },
+   {
+    "src": "static/img/shots/tyt/08-quick.png",
+    "label": "Quick Settings"
+   }
+  ],
+  "mduv380": [
+   {
+    "src": "static/img/shots/tyt/01-single-idle.png",
+    "label": "Single Watch Idle (DMR)"
+   },
+   {
+    "src": "static/img/shots/tyt/02-single-rx.png",
+    "label": "Single Watch Receive (DMR)"
+   },
+   {
+    "src": "static/img/shots/tyt/03-single-tx.png",
+    "label": "Single Watch Transmit (DMR)"
+   },
+   {
+    "src": "static/img/shots/tyt/04-dual-idle.png",
+    "label": "Dual Watch Idle (DMR)"
+   },
+   {
+    "src": "static/img/shots/tyt/05-dual-rx.png",
+    "label": "Dual Watch Receive (DMR)"
+   },
+   {
+    "src": "static/img/shots/tyt/06-dual-tx.png",
+    "label": "Dual Watch Transmit (DMR)"
+   },
+   {
+    "src": "static/img/shots/tyt/07-settings.png",
+    "label": "Settings"
+   },
+   {
+    "src": "static/img/shots/tyt/08-quick.png",
+    "label": "Quick Settings"
+   }
+  ]
+ }
+}
