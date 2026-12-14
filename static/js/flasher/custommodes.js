@@ -5,15 +5,17 @@ const modules = [
 	["p25", "P25"], ["nxdn", "NXDN"], ["ysf", "YSF (System Fusion)"], ["m17", "M17"],
 	["dstar", "D-STAR"], ["aprs", "APRS"], ["mdc1200", "MDC-1200"], ["rssi-graph", "RSSI"],
 	["monitor-scan", "Frequency Scan", true], ["cw", "Morse", true], ["satellite", "Satellite", true],
+	// Capsule leaves the Spanish menus out to make room for its own features: on, they take that room back
+	["spanish", "Spanish menus", true],
 ];
 
-const feature = (id) => id === "satellite" ? "SATELLITE_TLE" : id.toUpperCase().replaceAll("-", "_");
+const feature = (id) => id === "satellite" ? "SATELLITE_TLE" : id === "spanish" ? "LANG_ES" : id.toUpperCase().replaceAll("-", "_");
 const featureSet = (value) => new Set(Array.isArray(value) ? value : String(value ?? "").split(","));
 
 // A new installation includes the two signal tools. A custom upgrade preserves
 // the exact switches reported by its image, including explicitly omitted tools.
 export function moduleOmissions(off, features) {
-	if (off === undefined && features === undefined) return new Set(["satellite"]);
+	if (off === undefined && features === undefined) return new Set(["satellite", "spanish"]);
 	const disabled = featureSet(off);
 	const enabled = featureSet(features);
 	return new Set(modules
@@ -91,8 +93,9 @@ export function customFirmwareRelease(releases, omitted) {
 export function localBuildCommand(omitted) {
 	const command = ["python3 tools/build_current.py"];
 	for (const [id] of modules) {
-		if (id === "satellite" && !omitted.has(id)) command.push(`--with ${id}`);
-		if (id !== "satellite" && omitted.has(id)) command.push(`--without ${id}`);
+		const optIn = id === "satellite" || id === "spanish";
+		if (optIn && !omitted.has(id)) command.push(`--with ${id}`);
+		if (!optIn && omitted.has(id)) command.push(`--without ${id}`);
 	}
 	return command.join(" ");
 }

@@ -56,11 +56,11 @@ def read_release(man_path):
 # A Capsule release number (2.0) is shown as v2.0 and was released as Capsule_v2.0 (W5ADH-2 capsule.yml); the
 # older date-named builds (2026.12.14-ea44529f) as they are, released as v<version>
 def label(version):
-	return "v" + version if re.fullmatch(r"[0-9]+\.[0-9]+", version) else version
+	return "v" + version if re.fullmatch(r"[0-9]+\.[0-9]+(\.[0-9]+)?", version) else version
 
 
 def release_tag(version):
-	return ("Capsule_v" if re.fullmatch(r"[0-9]+\.[0-9]+", version) else "v") + version
+	return ("Capsule_v" if re.fullmatch(r"[0-9]+\.[0-9]+(\.[0-9]+)?", version) else "v") + version
 
 
 def main(man_paths):
