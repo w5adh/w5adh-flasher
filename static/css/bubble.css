@@ -293,3 +293,7 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 	.bx-emu-bar button, .bx-emu-style select { min-height: 40px; padding: 0 10px; font-size: .8rem; }
 	.bx-emu-style select { font-size: 16px; }
 }
+
+/* a radio still in development: the note above its emulator */
+.bx-emu-dev { border-left: 4px solid var(--warn, #e0a030); background: var(--warn-soft, rgba(224, 160, 48, .12));
+	border-radius: 10px; padding: 10px 14px; margin: 10px 0 0; max-width: 60ch; }

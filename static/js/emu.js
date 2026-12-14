@@ -11,7 +11,8 @@ const box = document.querySelector("[data-bubble-emu]");
 const base = new URL("../../", import.meta.url);
 // the simulator tree each radio's screens come from (radios.json flash.board), and its Visual style numbers in
 // STYLES order (UI_STYLE_* of that tree: the DM-32UV's custom-ui.patch, tyt/core/ui/ui_svc.h)
-const TREES = { dm32: "dm32", md380: "tyt", mduv380: "tyt" };
+// The DM-1701 shares the MD-UV380's 160 x 128 screen and the UV380 family's screen code: the TYT tree's simulator
+const TREES = { dm32: "dm32", md380: "tyt", mduv380: "tyt", dm1701: "tyt" };
 const STYLE_IDS = { dm32: (i) => 4 + i, tyt: (i) => (i === 0 ? 2 : i === 1 ? 1 : i + 1) };
 // The drawing's keys (key-<name> in static/img/radios/*.svg) to the simulator's: what each does on that radio
 const DIGITS = Object.fromEntries([..."0123456789"].map((d) => [d, d]));
@@ -26,6 +27,7 @@ const PICTURES = {
 	dm32: { src: "static/img/radios/dm32-frame.svg", crop: [0, 250, 590, 1040], width: 215 },
 	md380: { src: "static/img/radios/md380-frame.svg", crop: [0, 480, 360, 650], width: 260 },
 	mduv380: { src: "static/img/radios/mduv390.svg", crop: [0, 480, 360, 650], width: 260 },
+	dm1701: { src: "static/img/radios/dm1701.svg", crop: [0, 300, 610, 1150], width: 240 },
 };
 const KEYBOARD = { ArrowUp: "up", ArrowDown: "down", Enter: "ok", Escape: "back", Backspace: "back", "*": "quick", "#": "ctx" };
 
@@ -53,6 +55,17 @@ function heading(radio, title) {
 	return [h("label", { class: "bx-emu-pick" }, h("span", {}, "Radio"), sel)];
 }
 
+// A radio still in development (radios.json status below supported, flash.experimental_guide: where to ask for a test
+// file): said above its emulator
+function devNote(radio) {
+	const ask = radio?.flash?.experimental_guide;
+	if (!radio || radio.status === "supported" || !ask) return [];
+	const link = h("a", { href: ask, target: "_blank", rel: "noopener" }, "send a request");
+	return [h("p", { class: "bx-emu-dev" }, h("strong", {}, "Still in development. "),
+		`Capsule for the ${radio.name} hasn't been tested on a real radio yet, and its firmware isn't on the flasher. If you'd like to test it, `,
+		link, " and you'll be sent a test file. Installing it is at your own risk.")];
+}
+
 function render(radio) {
 	const tree = TREES[radio?.flash?.board];
 	if (!box) return;
@@ -66,6 +79,7 @@ function render(radio) {
 		h("div", { class: "bx-emu-intro" },
 			...heading(radio, picker ? `${radio.name} emulator` : `Try the ${radio.name} before you flash`),
 			h("p", {}, "This runs the firmware's own screen code in your browser, with simulated radio traffic. Press keys, change the style, key up or take an incoming call. Nothing connects to a radio."),
+			...devNote(radio),
 			start, h("p", { class: "bx-emu-small" }, "About 2 MB to load. Keyboard: arrows, Enter, Esc, digits, space to talk.")));
 	start.addEventListener("click", () => launch(tree, radio, start));
 	// the Emulator page: once one radio was started, the next one picked starts at once
@@ -157,7 +171,7 @@ async function launch(tree, radio, start) {
 		h("button", { type: "button", onclick: () => { mod.ccall("emu_start", "number", ["string", "number"], [geom, STYLE_IDS[tree](style)]); draw(); } }, "Reset"));
 	const panel = h("div", { class: "bx-emu" }, body, bar,
 		h("p", { class: "bx-emu-small" }, "Tap the radio's keys. Hold PTT to talk. On a computer: arrows, Enter, Esc, digits, * and #, space to talk. Sample stations are made up; the screen code is the firmware's."));
-	box.replaceChildren(...heading(radio, `${radio.name} emulator`), panel);
+	box.replaceChildren(...heading(radio, `${radio.name} emulator`), ...devNote(radio), panel);
 	started = true;
 
 	const onKey = (e) => {
