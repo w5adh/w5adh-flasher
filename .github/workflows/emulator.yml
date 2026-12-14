@@ -1,0 +1,77 @@
+# SPDX-License-Identifier: MIT
+# Builds the web emulators (tools/emu) from the firmware source in w5adh/W5ADH-2: the DM-32UV tree (RadioFoundry with
+# its integration patches, as W5ADH-2's own build makes it) and the MD-380 / MD-UV380 tree in tyt/. Each is the UI
+# host simulator, the firmware's own screen code, compiled for the browser with Emscripten into static/emu/<tree>/.
+# Runs when the emulator's files change, by hand, and every day: it rebuilds only when W5ADH-2 has changed.
+name: Emulator
+
+on:
+  push:
+    branches: [main]
+    paths: ['tools/emu/**', '.github/workflows/emulator.yml']
+  schedule:
+    - cron: "41 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: emulator
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/checkout@v4
+        with:
+          repository: w5adh/W5ADH-2
+          path: src
+
+      - name: Anything new?
+        id: check
+        run: |
+          set -eu
+          SHA=$(git -C src rev-parse HEAD)
+          echo "sha=$SHA" >> "$GITHUB_OUTPUT"
+          if [ "${{ github.event_name }}" = schedule ] && [ "$(cat static/emu/source.txt 2>/dev/null || true)" = "$SHA" ]; then
+            echo "build=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Emscripten
+        if: steps.check.outputs.build == 'true'
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends emscripten
+          emcc --version | head -1
+
+      - name: DM-32UV
+        if: steps.check.outputs.build == 'true'
+        run: |
+          set -eu
+          python3 -c "import sys, pathlib; sys.path.insert(0, 'src/tools'); import build_current as b; b.prepare(pathlib.Path('dm32tree').resolve(), True)"
+          sh tools/emu/build.sh dm32tree static/emu/dm32 UI_SET_CLASSIC_STYLE \
+            "-DCONFIG_UI_KAWAII=1 -DCONFIG_FONT_AA=1 -DCONFIG_FONT_BIG=1 -DCONFIG_RSSI_GRAPH=1 -DCONFIG_M17=1 -DCONFIG_P25=1 -DCONFIG_P25_TRUNK=1 -DCONFIG_NXDN=1 -DCONFIG_YSF=1 -DCONFIG_AM_RX=1 -DCONFIG_BCAST_FM=1 -DCONFIG_DUAL_WATCH=1"
+
+      - name: MD-380 and MD-UV380
+        if: steps.check.outputs.build == 'true'
+        run: sh tools/emu/build.sh src/tyt static/emu/tyt UI_SET_STYLE
+
+      - name: Commit
+        if: steps.check.outputs.build == 'true'
+        run: |
+          set -eu
+          echo "${{ steps.check.outputs.sha }}" > static/emu/source.txt
+          ls -l static/emu/*/
+          git add static/emu
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          git -c user.name="github-actions[bot]" -c user.email="41898900+github-actions[bot]@users.noreply.github.com" \
+            commit -m "Emulators from w5adh/W5ADH-2 ${{ steps.check.outputs.sha }}"
+          git pull -q --rebase origin main
+          git push origin HEAD:main
