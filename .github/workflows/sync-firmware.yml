@@ -1,7 +1,7 @@
 # SPDX-License-Identifier: MIT
 # Installs the newest Capsule releases from w5adh/W5ADH-2 on this site: the newest one with the DM-32UV image
-# (tagged v<version>, firmware.yml there) and the newest one with the MD-380 / MD-UV380 images (tagged tyt-v<version>,
-# tyt.yml there), each on its own. Every image is checked against the
+# and the newest one with the MD-380 / MD-UV380 images, each on its own. Since Capsule_v2.0 one release (Capsule_v<n>,
+# capsule.yml there) carries all three; older ones were v<date> (DM-32UV) and tyt-v<date> (TYT). Every image is checked against the
 # release's SHA256SUMS and its manifest, and refused if it carries or reaches the AMBE codec (tools/set_firmware.py for
 # the DM-32UV, tools/set_tyt_firmware.py for the MD-380 and MD-UV380). Then the change is committed and GitHub Pages
 # serves it. Runs every 30 minutes, by hand (Actions > Sync firmware), or when W5ADH-2 sends a "firmware" dispatch.
@@ -48,7 +48,8 @@ jobs:
           set -eu
           gh api "repos/$FIRMWARE_REPO/releases?per_page=30" > "$RUNNER_TEMP/releases.json"
           # the newest published release of each kind: one with the DM-32UV Full manifest, one with a TYT manifest
-          DM32=$(jq -r '[.[] | select(.draft | not) | select(.tag_name | startswith("v")) | select(.tag_name as $t | any(.assets[]; .name == ("rfoundry-dm32-" + ($t | ltrimstr("v")) + ".json")))] | max_by(.created_at) | .tag_name // ""' "$RUNNER_TEMP/releases.json")
+          # tags: Capsule_v2.0 (one release for all three radios, capsule.yml) or the older v<date> / tyt-v<date>
+          DM32=$(jq -r '[.[] | select(.draft | not) | select(.tag_name | test("^(Capsule_)?v")) | select((.tag_name | sub("^(Capsule_)?v"; "")) as $v | any(.assets[]; .name == ("rfoundry-dm32-" + $v + ".json")))] | max_by(.created_at) | .tag_name // ""' "$RUNNER_TEMP/releases.json")
           TYT=$(jq -r '[.[] | select(.draft | not) | select(any(.assets[]; .name | test("^rfoundry-(md380|mduv380)-.*\\.json$")))] | max_by(.created_at) | .tag_name // ""' "$RUNNER_TEMP/releases.json")
           HAVE_DM32=$(cat data/w5adh-release.txt 2>/dev/null || true)
           HAVE_TYT=$(cat data/w5adh-tyt-release.txt 2>/dev/null || true)
@@ -68,7 +69,7 @@ jobs:
             --pattern "rfoundry-dm32-*.bin" --pattern "rfoundry-dm32-*.json" --pattern dm32-codeplug-editor.zip
           sha256sum -c --ignore-missing SHA256SUMS
           cd "$GITHUB_WORKSPACE"
-          VERSION="${TAG#v}"
+          VERSION=$(echo "$TAG" | sed -E 's/^(Capsule_)?v//')
           python3 tools/set_firmware.py "$FW"/rfoundry-dm32-*.json
           if [ -f "$FW/dm32-codeplug-editor.zip" ]; then
             DIGEST="sha256:$(sha256sum "$FW/dm32-codeplug-editor.zip" | cut -d' ' -f1)"

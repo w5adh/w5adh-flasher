@@ -99,7 +99,7 @@ def main(folder):
 		text = json.dumps(m, indent=2) + "\n"
 		(dest / man_path.name).write_text(text, "utf-8")
 		(dest / "SHA256SUMS").write_text("%s  %s\n%s  %s\n" % (sha(image), name, sha(text.encode()), man_path.name), "ascii")
-		entry = {"board": radio, "variant": "full", "version": m["version"], "name": "%s · Capsule %s" % (title, m["version"]),
+		entry = {"board": radio, "variant": "full", "version": m["version"], "name": "%s · Capsule %s" % (title, ("v" + m["version"]) if re.fullmatch(r"[0-9]+\.[0-9]+", m["version"]) else m["version"]),
 			 "git": m.get("git"), "git_time": m.get("git_time"), "features": m.get("features", ""), "off": m.get("off"),
 			 "image": "firmware/%s/%s" % (sub, name), "manifest": "firmware/%s/%s" % (sub, man_path.name),
 			 "size": len(image), "sha256": sha(image)}

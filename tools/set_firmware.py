@@ -45,11 +45,21 @@ def read_release(man_path):
 		sys.exit("refused: %s would carry or reach the codec" % name)
 	base = name[:-len(".bin")]
 	# The same entry shape as site/rfoundrysite/build.py release_list().
-	entry = {"board": "dm32", "variant": m.get("variant", "full"), "version": m["version"], "name": "Capsule " + m["version"], "git": m.get("git"),
+	entry = {"board": "dm32", "variant": m.get("variant", "full"), "version": m["version"], "name": "Capsule " + label(m["version"]), "git": m.get("git"),
 		 "git_time": m.get("git_time"), "features": m.get("features", ""), "off": m.get("off"),
 		 "image": "firmware/dm32/" + name, "manifest": "firmware/dm32/%s.json" % base,
 		 "size": len(image), "sha256": sha}
 	return entry, m, image
+
+
+# A Capsule release number (2.0) is shown as v2.0 and was released as Capsule_v2.0 (W5ADH-2 capsule.yml); the
+# older date-named builds (2026.12.14-ea44529f) as they are, released as v<version>
+def label(version):
+	return "v" + version if re.fullmatch(r"[0-9]+\.[0-9]+", version) else version
+
+
+def release_tag(version):
+	return ("Capsule_v" if re.fullmatch(r"[0-9]+\.[0-9]+", version) else "v") + version
 
 
 def main(man_paths):
@@ -96,14 +106,14 @@ STAMP = re.compile(r'(<p class="build-stamp">.*?</a>) · [^<]* · <time datetime
 
 def stamp_home(text, root, entry):
 	fields = {
-		"version": entry["version"],
+		"version": label(entry["version"]),
 		"size": str(entry["size"]) + " B",
 		"sha256": entry["sha256"],
 	}
 	links = {
 		"image": root + entry["image"],
 		"manifest": root + entry["manifest"],
-		"notes": "https://github.com/w5adh/W5ADH-2/releases/tag/v" + entry["version"],
+		"notes": "https://github.com/w5adh/W5ADH-2/releases/tag/" + release_tag(entry["version"]),
 	}
 	for key, value in fields.items():
 		pattern = rf'(id="fw-{key}">)[^<]*'
@@ -122,7 +132,7 @@ def stamp_pages(entry):
 	version = entry["version"]
 	when = datetime.datetime.fromtimestamp(entry["git_time"] or 0, datetime.timezone.utc)
 	stamp = ' · Capsule %s · <time datetime="%s">%s</time></p>' % (
-		html.escape(version), when.strftime("%Y-%m-%dT%H:%MZ"), when.strftime("%Y-%m-%d %H:%M UTC"))
+		html.escape(label(version)), when.strftime("%Y-%m-%dT%H:%MZ"), when.strftime("%Y-%m-%d %H:%M UTC"))
 	count = 0
 	for page in PAGES:
 		path = os.path.join(ROOT, page)
