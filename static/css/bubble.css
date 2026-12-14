@@ -302,3 +302,9 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 .capsule-count-bar { padding: 7px 16px; text-align: center; font-size: 14px; color: var(--muted, #a39d88);
 	background: #141310; border-bottom: 1px solid #2a2823; }
 .capsule-count-bar strong { color: #e6dcc0; font-size: 15px; margin-left: 2px; }
+
+/* the keypad under a radio drawing without keys (static/js/emu.js keypad()) */
+.bx-emu-pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: min(230px, 100%); margin: 10px auto 0; }
+.bx-emu-key { padding: 9px 0; border-radius: 12px; border: 1px solid #3a372f; background: #24221d; color: #e6dcc0;
+	font: 700 15px/1 var(--font-sans, system-ui); cursor: pointer; touch-action: manipulation; }
+.bx-emu-key:active { background: #3a372f; }

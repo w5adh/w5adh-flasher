@@ -12,7 +12,8 @@ const base = new URL("../../", import.meta.url);
 // the simulator tree each radio's screens come from (radios.json flash.board), and its Visual style numbers in
 // STYLES order (UI_STYLE_* of that tree: the DM-32UV's custom-ui.patch, tyt/core/ui/ui_svc.h)
 // The DM-1701 shares the MD-UV380's 160 x 128 screen and the UV380 family's screen code: the TYT tree's simulator
-const TREES = { dm32: "dm32", md380: "tyt", mduv380: "tyt", dm1701: "tyt" };
+// The DM-36 is the DM-32UV's sibling: the same HR_C7000, the same 240 x 320 screen and keys, the same screen code
+const TREES = { dm32: "dm32", md380: "tyt", mduv380: "tyt", dm1701: "tyt", dm36: "dm32" };
 const STYLE_IDS = { dm32: (i) => 4 + i, tyt: (i) => (i === 0 ? 2 : i === 1 ? 1 : i + 1) };
 // The drawing's keys (key-<name> in static/img/radios/*.svg) to the simulator's: what each does on that radio
 const DIGITS = Object.fromEntries([..."0123456789"].map((d) => [d, d]));
@@ -28,6 +29,8 @@ const PICTURES = {
 	md380: { src: "static/img/radios/md380-frame.svg", crop: [0, 480, 360, 650], width: 260 },
 	mduv380: { src: "static/img/radios/mduv390.svg", crop: [0, 480, 360, 650], width: 260 },
 	dm1701: { src: "static/img/radios/dm1701.svg", crop: [0, 300, 610, 1150], width: 240 },
+	// a drawing of the face without its keys: the keypad below it (keypad())
+	dm36: { src: "static/img/radios/dm36.svg", crop: [-10, 150, 548, 798], width: 230 },
 };
 const KEYBOARD = { ArrowUp: "up", ArrowDown: "down", Enter: "ok", Escape: "back", Backspace: "back", "*": "quick", "#": "ctx" };
 
@@ -60,11 +63,27 @@ function heading(radio, title) {
 function devNote(radio) {
 	const ask = radio?.flash?.experimental_guide;
 	// only a radio this site hosts no firmware for (the DM-1701): one with a release is installed from the flasher
-	if (!radio || radio.status === "supported" || !ask || radio.flash.experiment !== "dm1701") return [];
-	const link = h("a", { href: ask, target: "_blank", rel: "noopener" }, "send a request");
+	if (!radio || radio.status === "supported" || !ask || !["dm1701", "dm36"].includes(radio.flash.experiment)) return [];
+	// the DM-36 has no test build yet: a sign-up for when there is one
+	const later = radio.flash.experiment === "dm36";
+	const link = h("a", { href: ask, target: "_blank", rel: "noopener" }, later ? "sign up" : "send a request");
 	return [h("p", { class: "bx-emu-dev" }, h("strong", {}, "Still in development. "),
 		`Capsule for the ${radio.name} hasn't been tested on a real radio yet, and its firmware isn't on the flasher. If you'd like to test it, `,
-		link, " and you'll be sent a test file. Installing it is at your own risk.")];
+		link, later ? " and you'll be sent a test file when one is ready. Installing it is at your own risk."
+			: " and you'll be sent a test file. Installing it is at your own risk.")];
+}
+
+// The keys as buttons, for a drawing without them: MENU/OK, the arrows, BACK, then the pad
+function keypad(press) {
+	const key = (label, token, wide) => {
+		const b = h("button", { type: "button", class: "bx-emu-key" + (wide ? " wide" : ""), "aria-label": label }, label);
+		b.addEventListener("pointerdown", (e) => { e.preventDefault(); press(token); });
+		return b;
+	};
+	return h("div", { class: "bx-emu-pad" },
+		key("OK", "ok"), key("▲", "up"), key("Back", "back"),
+		key("◀", "left"), key("▼", "down"), key("▶", "right"),
+		...[..."123456789"].map((d) => key(d, d)), key("*", "quick"), key("0", "0"), key("#", "ctx"));
 }
 
 function render(radio) {
@@ -163,6 +182,9 @@ async function launch(tree, radio, start) {
 		body.append(side);
 	}
 
+	// a drawing with no keys of its own (the DM-36's): the radio's keys as buttons under it
+	const pad = svg.querySelector("[id^='key-']:not(#key-ptt)") ? null : keypad(press);
+
 	const styleSel = h("select", { "aria-label": "Visual style" }, ...STYLES.map(([n], i) => h("option", { value: String(i) }, n)));
 	styleSel.addEventListener("change", () => { style = Number(styleSel.value); mod._emu_style(STYLE_IDS[tree](style)); draw(); });
 	const bar = h("div", { class: "bx-emu-bar" },
@@ -170,7 +192,7 @@ async function launch(tree, radio, start) {
 		h("button", { type: "button", onclick: () => press("rx:9991234,91,g") }, "Incoming call"),
 		h("button", { type: "button", onclick: () => press("rxend") }, "End call"),
 		h("button", { type: "button", onclick: () => { mod.ccall("emu_start", "number", ["string", "number"], [geom, STYLE_IDS[tree](style)]); draw(); } }, "Reset"));
-	const panel = h("div", { class: "bx-emu" }, body, bar,
+	const panel = h("div", { class: "bx-emu" }, body, ...(pad ? [pad] : []), bar,
 		h("p", { class: "bx-emu-small" }, "Tap the radio's keys. Hold PTT to talk. On a computer: arrows, Enter, Esc, digits, * and #, space to talk. Sample stations are made up; the screen code is the firmware's."));
 	box.replaceChildren(...heading(radio, `${radio.name} emulator`), ...devNote(radio), panel);
 	started = true;
