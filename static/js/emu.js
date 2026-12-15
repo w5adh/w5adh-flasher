@@ -64,8 +64,7 @@ function devNote(radio) {
 	const ask = radio?.flash?.experimental_guide;
 	// only a radio this site hosts no firmware for (the DM-1701): one with a release is installed from the flasher
 	if (!radio || radio.status === "supported" || !ask || !["dm1701", "dm36"].includes(radio.flash.experiment)) return [];
-	// the DM-36 has no test build yet: a sign-up for when there is one
-	const later = radio.flash.experiment === "dm36";
+	const later = false;	// a radio with no test build yet would say "sign up" and "when one is ready"
 	const link = h("a", { href: ask, target: "_blank", rel: "noopener" }, later ? "sign up" : "send a request");
 	return [h("p", { class: "bx-emu-dev" }, h("strong", {}, "Still in development. "),
 		`Capsule for the ${radio.name} hasn't been tested on a real radio yet, and its firmware isn't on the flasher. If you'd like to test it, `,
