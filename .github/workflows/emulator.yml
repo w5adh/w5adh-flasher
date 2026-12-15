@@ -71,7 +71,9 @@ jobs:
           ls -l static/emu/*/
           git add static/emu
           if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
-          git -c user.name="github-actions[bot]" -c user.email="41898900+github-actions[bot]@users.noreply.github.com" \
-            commit -m "Emulators from w5adh/W5ADH-2 ${{ steps.check.outputs.sha }}"
+          # the bot's name for the commit and for the rebase onto a main that moved meanwhile (the firmware sync)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898900+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Emulators from w5adh/W5ADH-2 ${{ steps.check.outputs.sha }}"
           git pull -q --rebase origin main
           git push origin HEAD:main
