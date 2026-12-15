@@ -2,18 +2,18 @@
   "format": "rfoundry-release/1",
   "board": "md380",
   "board_name": "TYT MD-380",
-  "version": "2.2.1",
-  "git": "bced8b14",
-  "git_full": "bced8b1435d17935acf5c41cf7a9347c74c4353a",
+  "version": "2.3",
+  "git": "7d263ef3",
+  "git_full": "7d263ef379d6835d5ec70ce7b4f63b206f1a397d",
   "image": {
-    "file": "rfoundry-md380-2.2.1.bin",
-    "size": 576852,
-    "sha256": "c018400cbbaa98a2e9431006ce9f57c9ba9834b24dc4a568da7abe8fb9848d28"
+    "file": "rfoundry-md380-2.3.bin",
+    "size": 576880,
+    "sha256": "fc5d1310fdcb2a3b7ae70d0bcdae09bb53180bbb2e8564364c97070854245383"
   },
   "ranges": [
     {
       "addr": "0x0800C000",
-      "size": 576852
+      "size": 576880
     }
   ],
   "sectors": [
@@ -454,7 +454,7 @@
   "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) 13.3.1 20240614",
   "variant": "full",
   "off": "VOICE_CAPTURE,NET_KISS,NET_APRSIS,NET_PPP,DEBUGLINK_DMRIP,BACKLIGHT_TEST,FONT_AA,LANG_ES,LANG_IT,LANG_FR,CJK_GLYPHS,LANG_DEFAULT_ES,LANG_DEFAULT_IT,LANG_DEFAULT_FR,SIG_TONES,AIR_RAW",
-  "git_time": 1797287167,
+  "git_time": 1797302410,
   "build_options": {
     "BAND": "uhf"
   }
