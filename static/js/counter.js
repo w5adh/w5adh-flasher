@@ -39,15 +39,23 @@ async function release() {
 	a.target = "_blank";
 	a.rel = "noopener";
 	a.title = (es ? "La versión más reciente de Capsule: v" : "The newest Capsule release: v") + r.version + (day ? `, ${day}` : "");
+	const label = document.createElement("span");
+	label.className = "nav-release-label";
+	label.textContent = es ? "Última versión" : "Latest Release";
+	a.append(label);
+	// the label above the number and the day: two short lines fit beside the tabs
+	const line = document.createElement("span");
+	line.className = "nav-release-line";
 	const v = document.createElement("strong");
 	v.textContent = "v" + r.version;
-	a.append(v);
+	line.append(v);
 	if (day) {
 		const d = document.createElement("span");
 		d.className = "nav-release-day";
 		d.textContent = " · " + day;
-		a.append(d);
+		line.append(d);
 	}
+	a.append(line);
 	nav.append(a);
 }
 
