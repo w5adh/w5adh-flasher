@@ -23,14 +23,16 @@ const KEYMAP = {
 	// MD-380 / MD-UV380: the green key is MENU/OK, the red one BACK
 	tyt: { ...DIGITS, green: "ok", red: "back", up: "up", down: "down", star: "quick", hash: "ctx", ptt: "ptt" },
 };
+// DM-36: the DM-32UV's keys without left and right, and its side keys as Capsule sets them: SK1 scans, SK2 dual watch
+KEYMAP.dm36 = { ...KEYMAP.dm32, sk1: "scankey", sk2: "dualkey" };
 // Each radio's drawing, cropped to the radio's face (no antenna, no battery pack)
 const PICTURES = {
 	dm32: { src: "static/img/radios/dm32-frame.svg", crop: [0, 250, 590, 1040], width: 215 },
 	md380: { src: "static/img/radios/md380-frame.svg", crop: [0, 480, 360, 650], width: 260 },
 	mduv380: { src: "static/img/radios/mduv390.svg", crop: [0, 480, 360, 650], width: 260 },
 	dm1701: { src: "static/img/radios/dm1701.svg", crop: [0, 300, 610, 1150], width: 240 },
-	// a drawing of the face without its keys: the keypad below it (keypad())
-	dm36: { src: "static/img/radios/dm36.svg", crop: [-10, 150, 548, 798], width: 230 },
+	// RadioFoundry's DM-36 drawing (MIT): its keys and the side keys PTT, SK1 and SK2
+	dm36: { src: "static/img/radios/dm36.svg", crop: [20, 177, 720, 1879], width: 330 },
 };
 const KEYBOARD = { ArrowUp: "up", ArrowDown: "down", Enter: "ok", Escape: "back", Backspace: "back", "*": "quick", "#": "ctx" };
 
@@ -162,7 +164,7 @@ async function launch(tree, radio, start) {
 	canvas.classList.toggle("pixels", dw <= 160);
 	body.append(canvas);
 	for (const el of svg.querySelectorAll("[id^='key-']")) {
-		const name = el.id.slice(4), token = KEYMAP[tree][name];
+		const name = el.id.slice(4), token = (KEYMAP[radio.flash.board] || KEYMAP[tree])[name];
 		if (!token) continue;
 		el.classList.add("bx-key");
 		if (token === "ptt") {
