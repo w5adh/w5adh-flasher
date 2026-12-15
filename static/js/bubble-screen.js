@@ -7,7 +7,7 @@
 // 160 x 128 TYT screens have room for. A new radio needs no change here.
 
 // The firmware's palettes (custom-ui.patch cu_pal): name, bubble, text, dim, last-heard text, call fill, text on call,
-// outline (Matrix, Redline, Mono)
+// outline (Matrix, Redline, Mono, Drive Light; "" none), screen (Drive Light; black otherwise)
 export const STYLES = [
 	["Charcoal", "#3a3a39", "#c9bf9f", "#69665a", "#c9bf9f", "#22a322", "#23231f"],
 	["Tan", "#c9bf9f", "#3a3a39", "#969078", "#c9bf9f", "#22a322", "#23231f"],
@@ -24,6 +24,8 @@ export const STYLES = [
 	["Matrix", "#000008", "#1fd63a", "#0e5a1c", "#1fd63a", "#ffffff", "#08080a", "#1fd63a"],
 	["Redline", "#000008", "#ff2a1f", "#641410", "#ff2a1f", "#22a322", "#23231f", "#ff2a1f"],
 	["Mono", "#000008", "#ffffff", "#969696", "#ffffff", "#28d648", "#08080a", "#ffffff"],
+	["Drive Dark", "#2c2c2e", "#ffffff", "#8e8e93", "#ffffff", "#30d158", "#23231f"],
+	["Drive Light", "#ffffff", "#111114", "#6e6e73", "#111114", "#28b450", "#ffffff", "#d1d1d6", "#f2f2f7"],
 ];
 
 const NS = "http://www.w3.org/2000/svg";
@@ -77,14 +79,14 @@ export function screenSvg(radio) {
 	el.setAttribute("class", `bx-screen ${dw > dh ? "bx-wide" : "bx-tall"}`);
 	el.setAttribute("role", "img");
 	el.setAttribute("aria-label", `${radio?.name || "Radio"}: the Bubble home screen`);
-	el.innerHTML = `<rect width="${w}" height="${h}" fill="#000"/>${body}`;
+	el.innerHTML = `<rect class="bgf" width="${w}" height="${h}"/>${body}`;
 	return el;
 }
 
 export function applyStyle(el, i) {
-	const [, box, tx, dim, heard, rx, rxink, line] = STYLES[i];
+	const [, box, tx, dim, heard, rx, rxink, line, bg] = STYLES[i];
 	for (const [k, v] of Object.entries({ "--box": box, "--tx": tx, "--dim": dim, "--heard": heard, "--rx": rx, "--rxink": rxink,
-		"--line": line || "transparent" })) el.style.setProperty(k, v);
+		"--line": line || "transparent", "--bg": bg || "#000" })) el.style.setProperty(k, v);
 }
 
 // One cycle for every screen on the page, so they change together

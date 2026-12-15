@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="../static/img/favicon-w5adh.png?v=4">
 <link rel="stylesheet" href="../static/css/tokens.css?v=c5918d4d68">
 <link rel="stylesheet" href="../static/css/site.css?v=6276ed067d">
-<link rel="stylesheet" href="../static/css/bubble.css?v=26">
+<link rel="stylesheet" href="../static/css/bubble.css?v=27">
 <script>try{var t=localStorage.getItem("rfoundry-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="page-bubble" data-root="../" data-home="../en/" data-gl-more="More">
@@ -56,7 +56,7 @@
 		<figure class="bx-device" aria-label="The Bubble home screen on a DM-32UV, receiving a DMR call">
 			<svg class="bx-screen" id="screen" viewBox="0 0 240 320" role="img" aria-labelledby="screen-t">
 				<title id="screen-t">DM-32UV Bubble home screen, receiving a DMR call</title>
-				<rect width="240" height="320" fill="#000"/>
+				<rect class="bgf" width="240" height="320"/>
 				<rect class="bub" x="3" y="3" width="234" height="32" rx="9"/>
 				<rect class="rxf" x="8" y="7" width="46" height="24" rx="5"/>
 				<text class="rxi t14" x="31" y="24" text-anchor="middle">RX</text>
@@ -107,7 +107,7 @@
 </section>
 
 <section class="wrap bx-section" id="styles" aria-labelledby="styles-title">
-	<h2 id="styles-title">Fifteen Visual styles</h2>
+	<h2 id="styles-title">Seventeen Visual styles</h2>
 	<p class="bx-sub">Tap a style to see it on the screen above. All of them come with the firmware.</p>
 	<div class="bx-swatches" id="swatches"></div>
 </section>
@@ -186,16 +186,18 @@
 		["Matrix", "#000008", "#1fd63a", "#1fd63a", "#08080a", "#0e5a1c", "#1fd63a", "#ffffff", "#08080a", "#1fd63a"],
 		["Redline", "#000008", "#ff2a1f", "#ff2a1f", "#08080a", "#641410", "#ff2a1f", "#22a322", "#23231f", "#ff2a1f"],
 		["Mono", "#000008", "#ffffff", "#ffffff", "#08080a", "#969696", "#ffffff", "#28d648", "#08080a", "#ffffff"],
+		["Drive Dark", "#2c2c2e", "#ffffff", "#0a84ff", "#ffffff", "#8e8e93", "#ffffff", "#30d158", "#23231f"],
+		["Drive Light", "#ffffff", "#111114", "#007aff", "#ffffff", "#6e6e73", "#111114", "#28b450", "#ffffff", "#d1d1d6", "#f2f2f7"],
 	];
 	const screen = document.getElementById("screen"), label = document.getElementById("style-name"), sw = document.getElementById("swatches");
-	sw.innerHTML = S.map(([n, box, tx, sel, ink, dim, heard, rx, rxink, line], i) =>
+	sw.innerHTML = S.map(([n, box, tx, sel, ink, dim, heard, rx, rxink, line, bg], i) =>
 		`<button type="button" class="bx-sw" data-i="${i}" aria-pressed="false" style="--box:${box};--tx:${tx};--sel:${sel};--line:${line || "transparent"}">` +
 		`<span class="bx-chip"><i></i><i class="s"></i></span><span>${n}</span></button>`).join("");
 	let cur = 0, timer;
 	const show = (i) => {
 		cur = i;
-		const [n, box, tx, sel, ink, dim, heard, rx, rxink, line] = S[i];
-		Object.entries({ "--box": box, "--tx": tx, "--dim": dim, "--heard": heard, "--rx": rx, "--rxink": rxink, "--line": line || "transparent" })
+		const [n, box, tx, sel, ink, dim, heard, rx, rxink, line, bg] = S[i];
+		Object.entries({ "--box": box, "--tx": tx, "--dim": dim, "--heard": heard, "--rx": rx, "--rxink": rxink, "--line": line || "transparent", "--bg": bg || "#000" })
 			.forEach(([k, v]) => screen.style.setProperty(k, v));
 		label.textContent = n;
 		sw.querySelectorAll(".bx-sw").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));

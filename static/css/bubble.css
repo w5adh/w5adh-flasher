@@ -123,6 +123,7 @@ code { background: #1e1e1e; color: var(--text); }
 .bx-screen text { font-family: "Saira Semi Condensed", "Arial Narrow", sans-serif; font-weight: 700; }
 .bx-screen .bub { fill: var(--box); stroke: var(--line); stroke-width: 2; }
 .bx-screen .boxf { fill: var(--box); }
+.bx-screen .bgf { fill: var(--bg, #000); }
 .bx-screen .tan, .bx-screen .tanf, .bx-screen .sig rect { fill: var(--tx); }
 .bx-screen .sig .off { fill: var(--dim); }
 .bx-screen .rxf { fill: var(--rx); }
