@@ -21,6 +21,11 @@ on:
   schedule:
     - cron: "*/30 * * * *"
   workflow_dispatch:
+    inputs:
+      force:
+        description: "Install the newest releases again, even when the site has their tags (a release whose files were replaced)"
+        type: boolean
+        default: false
   repository_dispatch:
     types: [firmware]
 
@@ -53,6 +58,7 @@ jobs:
           TYT=$(jq -r '[.[] | select(.draft | not) | select(any(.assets[]; .name | test("^rfoundry-(md380|mduv380)-.*\\.json$")))] | max_by(.created_at) | .tag_name // ""' "$RUNNER_TEMP/releases.json")
           HAVE_DM32=$(cat data/w5adh-release.txt 2>/dev/null || true)
           HAVE_TYT=$(cat data/w5adh-tyt-release.txt 2>/dev/null || true)
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then HAVE_DM32=; HAVE_TYT=; fi
           echo "dm32=$([ -n "$DM32" ] && [ "$DM32" != "$HAVE_DM32" ] && echo "$DM32" || true)" >> "$GITHUB_OUTPUT"
           echo "tyt=$([ -n "$TYT" ] && [ "$TYT" != "$HAVE_TYT" ] && echo "$TYT" || true)" >> "$GITHUB_OUTPUT"
           echo "DM-32UV: newest $DM32, on the site $HAVE_DM32 | TYT: newest $TYT, on the site $HAVE_TYT"
