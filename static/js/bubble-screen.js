@@ -7,7 +7,8 @@
 // 160 x 128 TYT screens have room for. A new radio needs no change here.
 
 // The firmware's palettes (custom-ui.patch cu_pal): name, bubble, text, dim, last-heard text, call fill, text on call,
-// outline (Matrix, Redline, Mono, Drive Light; "" none), screen (Drive Light; black otherwise)
+// outline (Matrix, Redline, Mono, Drive Day; "" none), screen (Drive Day; black otherwise), accents (Drive: the zone,
+// the mode, the strip's mode, the keys, the battery, the talkgroups and ages heard)
 export const STYLES = [
 	["Charcoal", "#3a3a39", "#c9bf9f", "#69665a", "#c9bf9f", "#22a322", "#23231f"],
 	["Tan", "#c9bf9f", "#3a3a39", "#969078", "#c9bf9f", "#22a322", "#23231f"],
@@ -24,8 +25,10 @@ export const STYLES = [
 	["Matrix", "#000008", "#1fd63a", "#0e5a1c", "#1fd63a", "#ffffff", "#08080a", "#1fd63a"],
 	["Redline", "#000008", "#ff2a1f", "#641410", "#ff2a1f", "#22a322", "#23231f", "#ff2a1f"],
 	["Mono", "#000008", "#ffffff", "#969696", "#ffffff", "#28d648", "#08080a", "#ffffff"],
-	["Drive Dark", "#2c2c2e", "#ffffff", "#8e8e93", "#ffffff", "#30d158", "#23231f"],
-	["Drive Light", "#ffffff", "#111114", "#6e6e73", "#111114", "#28b450", "#ffffff", "#d1d1d6", "#f2f2f7"],
+	["Drive Night", "#26262a", "#ffffff", "#9898a0", "#ffffff", "#30d158", "#08080a", "", "#000000",
+		{ acz: "#64d2ff", acm: "#ff9f0a", acs: "#64d2ff", ack: "#0a84ff", acb: "#30d158", ach: "#64d2ff", acd: "#9898a0" }],
+	["Drive Day", "#ffffff", "#141418", "#6c6c74", "#141418", "#28aa4b", "#ffffff", "#d6d6de", "#ececf2",
+		{ acz: "#0a96d2", acm: "#f08700", acs: "#0a96d2", ack: "#007aff", acb: "#28aa4b", ach: "#0a96d2", acd: "#6c6c74" }],
 ];
 
 const NS = "http://www.w3.org/2000/svg";
@@ -47,22 +50,22 @@ const battery = (x, cy, w, h) => {
 function tall() {
 	const heard = [["W5ADH", "TG 91", "NOW"], ["&gt;WORLDWIDE", "TG 91", "4M AGO"], ["&gt;TEXAS", "TG 3148", "18M AGO"], ["&gt;OKLAHOMA", "TG 3140", "1H AGO"]];
 	return [240, 320, rect(3, 3, 234, 32, "bub", 9) + rect(8, 7, 46, 24, "rxf", 5) + text(31, 24, "RX", "rxi", 14, "middle") +
-		text(62, 24, "DMR", "tan", 14) + signal(140, 27, 3, 4) + battery(168, 19, 29, 16) + text(232, 24, "87%", "tan", 13, "end") +
-		rect(3, 39, 234, 168, "bub", 10) + text(120, 53, "LOCAL", "tan", 11, "middle") + text(225, 53, "DMR", "tan", 11, "end") +
+		text(62, 24, "DMR", "acs", 14) + signal(140, 27, 3, 4) + battery(168, 19, 29, 16) + text(232, 24, "87%", "tan", 13, "end") +
+		rect(3, 39, 234, 168, "bub", 10) + text(120, 53, "LOCAL", "acz", 11, "middle") + text(225, 53, "DMR", "acm", 11, "end") +
 		text(120, 104, "W5ADH", "rxc", 44, "middle") + text(120, 142, "TG 91 WORLDWIDE", "tan", 14, "middle") +
 		text(120, 166, "TS1 CC1", "tan", 14, "middle") + meter(66, 191, 10, 4, 6) +
-		heard.map(([a, b, c], i) => text(6, 225 + i * 18, a, "hrd", 13) + text(100, 225 + i * 18, b, "hrd", 13) +
-			text(234, 225 + i * 18, c, "hrd", 13, "end")).join("") +
-		rect(3, 287, 234, 30, "bub", 9) + text(14, 308, "MENU", "tan", 16) + text(226, 308, "A/B", "tan", 16, "end")];
+		`<g class="heard">` + heard.map(([a, b, c], i) => text(6, 225 + i * 18, a, "hrd", 13) + text(100, 225 + i * 18, b, "ach", 13) +
+			text(234, 225 + i * 18, c, "acd", 13, "end")).join("") + `</g>` +
+		rect(3, 287, 234, 30, "bub", 9) + text(14, 308, "MENU", "ack", 16) + text(226, 308, "A/B", "ack", 16, "end")];
 }
 
 // 160 x 128 (the MD-380 and MD-UV380): the same parts, with no room for the last heard list
 function wide() {
 	return [160, 128, rect(2, 2, 156, 20, "bub", 6) + rect(5, 5, 26, 14, "rxf", 3) + text(18, 16, "RX", "rxi", 10, "middle") +
-		text(36, 16, "DMR", "tan", 10) + signal(92, 18, 2, 3) + battery(113, 12, 19, 10) + text(156, 16, "87%", "tan", 9, "end") +
-		rect(2, 25, 156, 80, "bub", 7) + text(80, 36, "LOCAL", "tan", 8, "middle") + text(151, 36, "DMR", "tan", 8, "end") +
+		text(36, 16, "DMR", "acs", 10) + signal(92, 18, 2, 3) + battery(113, 12, 19, 10) + text(156, 16, "87%", "tan", 9, "end") +
+		rect(2, 25, 156, 80, "bub", 7) + text(80, 36, "LOCAL", "acz", 8, "middle") + text(151, 36, "DMR", "acm", 8, "end") +
 		text(80, 62, "W5ADH", "rxc", 24, "middle") + text(80, 78, "TG 91 WORLDWIDE", "tan", 10, "middle") + meter(42, 91, 7, 3, 6) +
-		rect(2, 108, 156, 18, "bub", 6) + text(9, 121, "MENU", "tan", 10) + text(151, 121, "A/B", "tan", 10, "end")];
+		rect(2, 108, 156, 18, "bub", 6) + text(9, 121, "MENU", "ack", 10) + text(151, 121, "A/B", "ack", 10, "end")];
 }
 
 // The radio's display as [width, height]: radios.json "color, 160 × 128"; a radio without one is drawn tall
@@ -84,9 +87,11 @@ export function screenSvg(radio) {
 }
 
 export function applyStyle(el, i) {
-	const [, box, tx, dim, heard, rx, rxink, line, bg] = STYLES[i];
+	const [, box, tx, dim, heard, rx, rxink, line, bg, acc] = STYLES[i];
 	for (const [k, v] of Object.entries({ "--box": box, "--tx": tx, "--dim": dim, "--heard": heard, "--rx": rx, "--rxink": rxink,
 		"--line": line || "transparent", "--bg": bg || "#000" })) el.style.setProperty(k, v);
+	for (const k of ["acz", "acm", "acs", "ack", "acb", "ach", "acd"])
+		if (acc?.[k]) el.style.setProperty("--" + k, acc[k]); else el.style.removeProperty("--" + k);
 }
 
 // One cycle for every screen on the page, so they change together

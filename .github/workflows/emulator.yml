@@ -57,7 +57,7 @@ jobs:
           set -eu
           python3 -c "import sys, pathlib; sys.path.insert(0, 'src/tools'); import build_current as b; b.prepare(pathlib.Path('dm32tree').resolve(), True)"
           sh tools/emu/build.sh dm32tree static/emu/dm32 UI_SET_CLASSIC_STYLE \
-            "-DCONFIG_UI_KAWAII=1 -DCONFIG_FONT_AA=1 -DCONFIG_FONT_BIG=1 -DCONFIG_RSSI_GRAPH=1 -DCONFIG_M17=1 -DCONFIG_P25=1 -DCONFIG_P25_TRUNK=1 -DCONFIG_NXDN=1 -DCONFIG_YSF=1 -DCONFIG_AM_RX=1 -DCONFIG_BCAST_FM=1 -DCONFIG_DUAL_WATCH=1"
+            "-DCONFIG_UI_KAWAII=1 -DCONFIG_FONT_AA=1 -DCONFIG_FONT_BIG=1 -DCONFIG_RSSI_GRAPH=1 -DCONFIG_M17=1 -DCONFIG_P25=1 -DCONFIG_P25_TRUNK=1 -DCONFIG_NXDN=1 -DCONFIG_YSF=1 -DCONFIG_AM_RX=1 -DCONFIG_BCAST_FM=1 -DCONFIG_DUAL_WATCH=1 -DCONFIG_MDC1200=1 -DCONFIG_BAND_SCOPE=1"
 
       - name: MD-380 and MD-UV380
         if: steps.check.outputs.build == 'true'

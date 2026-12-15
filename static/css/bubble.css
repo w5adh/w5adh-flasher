@@ -124,6 +124,11 @@ code { background: #1e1e1e; color: var(--text); }
 .bx-screen .bub { fill: var(--box); stroke: var(--line); stroke-width: 2; }
 .bx-screen .boxf { fill: var(--box); }
 .bx-screen .bgf { fill: var(--bg, #000); }
+/* Drive Night / Drive Day: parts the other styles draw in the text colour take the dashboard's accents */
+.bx-screen .acz { fill: var(--acz, var(--tx)); } .bx-screen .acm { fill: var(--acm, var(--tx)); }
+.bx-screen .acs { fill: var(--acs, var(--tx)); } .bx-screen .ack { fill: var(--ack, var(--tx)); }
+.bx-screen .acb { fill: var(--acb, var(--tx)); } .bx-screen .heard .ach { fill: var(--ach, var(--heard)); }
+.bx-screen .heard .acd { fill: var(--acd, var(--heard)); }
 .bx-screen .tan, .bx-screen .tanf, .bx-screen .sig rect { fill: var(--tx); }
 .bx-screen .sig .off { fill: var(--dim); }
 .bx-screen .rxf { fill: var(--rx); }
@@ -335,3 +340,15 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 /* a narrower window keeps the tabs on one line: the day goes to the tooltip; the phone menu has room */
 @media (min-width: 761px) and (max-width: 1240px) { .site-nav .nav-release .nav-release-day { display: none; } }
 @media (min-width: 761px) and (max-width: 1140px) { .site-nav a { padding-left: 9px; padding-right: 9px; } }
+
+/* Capsule features: a card per feature with its icon in its own colour */
+.cap-feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 12px; }
+.cap-feats li { display: grid; grid-template-columns: 52px 1fr; gap: 14px; align-items: start; padding: 18px 20px; border-radius: var(--radius); background: var(--surface); }
+.cap-ico { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 16px; color: var(--fc);
+	background: color-mix(in srgb, var(--fc) 16%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fc) 35%, transparent); }
+.cap-ico svg { width: 30px; height: 30px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.cap-feats h3 { margin: 2px 0 6px; font-size: 1.12rem; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cap-feats p { margin: 0 0 8px; color: var(--muted); line-height: 1.45; }
+.cap-new { font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: var(--fc); color: #000; }
+.cap-rad { font-size: .78rem; color: var(--muted); opacity: .8; }
+.cap-feats li:has(.cap-new) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fc) 45%, transparent); }
