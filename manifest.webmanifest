@@ -3,7 +3,7 @@
  "short_name": "Capsule",
  "description": "Flash Capsule firmware on the DM-32UV, MD-380 and MD-UV380, and edit codeplugs in the browser.",
  "id": "codeplug/",
- "start_url": "en/codeplug/",
+ "start_url": "en/",
  "lang": "en",
  "scope": "./",
  "display": "standalone",
