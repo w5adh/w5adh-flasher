@@ -23,7 +23,7 @@ export const STYLES = [
 	["Oklahoma", "#841617", "#fdf9d8", "#b06e68", "#fdf9d8", "#22a322", "#23231f"],
 	["Matrix", "#000008", "#1fd63a", "#0e5a1c", "#1fd63a", "#ffffff", "#08080a", "#1fd63a"],
 	["Redline", "#000008", "#ff2a1f", "#641410", "#ff2a1f", "#22a322", "#23231f", "#ff2a1f"],
-	["Mono", "#000008", "#ffffff", "#969696", "#ffffff", "#ffffff", "#08080a", "#ffffff"],
+	["Mono", "#000008", "#ffffff", "#969696", "#ffffff", "#28d648", "#08080a", "#ffffff"],
 ];
 
 const NS = "http://www.w3.org/2000/svg";
