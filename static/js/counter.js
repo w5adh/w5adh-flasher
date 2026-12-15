@@ -21,3 +21,34 @@ async function show() {
 }
 
 show().catch(() => {});
+
+// The newest release in the top menu, after the tabs: its number and the day it was built (data/releases.json, the
+// firmware sync's), linked to the release on GitHub
+async function release() {
+	const nav = document.getElementById("site-nav");
+	if (!nav) return;
+	const { releases } = await (await fetch(new URL("data/releases.json", ROOT), { cache: "no-cache" })).json();
+	const r = releases.find((x) => x.board === "dm32" && x.variant === "full") || releases[0];
+	if (!r?.version) return;
+	const es = (document.documentElement.lang || "").startsWith("es");
+	const day = r.git_time ? new Date(r.git_time * 1000).toLocaleDateString(es ? "es-ES" : "en-US",
+		{ year: "numeric", month: "short", day: "numeric" }) : "";
+	const a = document.createElement("a");
+	a.className = "nav-release";
+	a.href = `https://github.com/w5adh/W5ADH-2/releases/tag/Capsule_v${r.version}`;
+	a.target = "_blank";
+	a.rel = "noopener";
+	a.title = (es ? "La versión más reciente de Capsule: v" : "The newest Capsule release: v") + r.version + (day ? `, ${day}` : "");
+	const v = document.createElement("strong");
+	v.textContent = "v" + r.version;
+	a.append(v);
+	if (day) {
+		const d = document.createElement("span");
+		d.className = "nav-release-day";
+		d.textContent = " · " + day;
+		a.append(d);
+	}
+	nav.append(a);
+}
+
+release().catch(() => {});

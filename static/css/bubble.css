@@ -323,3 +323,12 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 	.bx-card-pic p { padding-right: 2.6rem; }
 	.bx-card-radio { left: 10px; width: 34px; }
 }
+
+/* the newest release after the menu's tabs (static/js/counter.js release()) */
+.site-nav a.nav-release { margin-left: 4px; padding: 5px 10px; border: 1px solid #4a463d; border-radius: 999px;
+	font-size: 0.78rem; font-weight: 600; color: var(--muted, #a39d88); white-space: nowrap; }
+.site-nav a.nav-release strong { color: var(--text, #e6dcc0); }
+.site-nav a.nav-release:hover { border-color: #6a6557; }
+/* a narrower window keeps the tabs on one line: the number alone (the day in its tooltip); the phone menu has room */
+@media (min-width: 761px) and (max-width: 1240px) { .site-nav a.nav-release .nav-release-day { display: none; } }
+@media (min-width: 761px) and (max-width: 1140px) { .site-nav a:not(.nav-release) { padding-left: 9px; padding-right: 9px; } }
