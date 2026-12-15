@@ -312,3 +312,14 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 /* the codeplug editor's picture: a drawing, not pixel art (static/img/radios/codeplug-programming.svg) */
 .station-art img.station-anim { image-rendering: auto; }
 .page-head .station-art img.station-anim { max-height: 300px; }
+
+/* Pick your radio: each radio with the Capsule startup screen at the card's left, as tall as the card allows (the
+   picture is out of the flow: the card keeps its size) */
+.bx-card-pic { padding-left: 88px; }
+.bx-card-radio { position: absolute; left: 18px; top: 12px; bottom: 12px; height: calc(100% - 24px); width: 56px;
+	object-fit: contain; object-position: center; pointer-events: none; }
+@media (max-width: 600px) {
+	.bx-card-pic { padding-left: 50px; padding-right: 12px; }
+	.bx-card-pic p { padding-right: 2.6rem; }
+	.bx-card-radio { left: 10px; width: 34px; }
+}
