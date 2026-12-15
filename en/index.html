@@ -21,7 +21,7 @@
 <link rel="apple-touch-icon" href="../static/img/favicon-w5adh.png?v=4">
 <link rel="stylesheet" href="../static/css/tokens.css?v=c5918d4d68">
 <link rel="stylesheet" href="../static/css/site.css?v=6276ed067d">
-<link rel="stylesheet" href="../static/css/bubble.css?v=28">
+<link rel="stylesheet" href="../static/css/bubble.css?v=29">
 <script>try{var t=localStorage.getItem("rfoundry-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body class="page-bubble" data-root="../" data-home="../en/" data-gl-more="More">
@@ -132,6 +132,25 @@
 	<h2 id="styles-title">Seventeen Visual styles</h2>
 	<p class="bx-sub">Tap a style to see it on the screen above. All of them come with the firmware.</p>
 	<div class="bx-swatches" id="swatches"></div>
+</section>
+
+<section class="wrap bx-section cap-share" id="share" aria-labelledby="share-title">
+	<div class="cap-share-card" style="--fc:#30d158">
+		<span class="cap-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="24" cy="7" r="3.5"/><circle cx="8" cy="16" r="3.5"/><circle cx="24" cy="25" r="3.5"/><path d="M11 14.3l10-5.6M11 17.7l10 5.6"/></svg></span>
+		<div><h2 id="share-title">Share Capsule</h2><p>Know someone with a DM-32UV, MD-380 or MD-UV380? Send them this page. Everything they need to try Capsule, back up their radio and install it is right here, free.</p>
+		<p class="cap-share-btns"><button type="button" class="btn" data-share>Share this page</button> <button type="button" class="btn btn-quiet" data-copy data-done="Link copied">Copy link</button> <a class="btn btn-quiet" data-mail href="mailto:?subject=Capsule%20firmware%20for%20your%20radio&amp;body=Take%20a%20look%20at%20Capsule%2C%20free%20firmware%20for%20the%20DM-32UV%2C%20MD-380%20and%20MD-UV380%3A%20">Email a friend</a></p></div>
+	</div>
+</section>
+
+<section class="wrap bx-section" id="feedback" aria-labelledby="feedback-title">
+	<h2 id="feedback-title">Help shape Capsule</h2>
+	<p class="bx-sub">Capsule grows from the reports and ideas of the people who use it. Tell us what works, what doesn't and what you would like to see next. Every message is read, and the most-requested features go to the top of the list.</p>
+	<ul class="cap-feats cap-fb" role="list">
+		<li style="--fc:#ff453a"><span class="cap-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 9a4 4 0 0 1 8 0"/><rect x="10" y="9" width="12" height="15" rx="6"/><path d="M16 13v11M5 14h5M22 14h5M5 22h5M22 22h5M7 7l4 3M25 7l-4 3"/></svg></span><div><h3>Report a problem</h3><p>Something not working as it should? Tell us your radio, the Capsule version and what happened.</p><a class="btn btn-quiet" href="https://github.com/w5adh/W5ADH-2/issues/new?title=Problem%3A%20&amp;labels=bug&amp;body=Radio%20%28DM-32UV%2C%20MD-380%2C%20MD-UV380%2C%20DM-1701%2C%20DM-36%29%3A%0ACapsule%20version%20%28Settings%20%3E%20Advanced%20%3E%20About%29%3A%0AWhat%20happened%3A%0AWhat%20you%20expected%3A%0ASteps%20to%20reproduce%3A%0A" target="_blank" rel="noopener">Report a problem</a></div></li>
+		<li style="--fc:#ffc400"><span class="cap-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M12 22c-3-2-5-5-5-9a9 9 0 0 1 18 0c0 4-2 7-5 9z"/><path d="M12 26h8M13 29h6"/></svg></span><div><h3>Suggest a feature</h3><p>Have an idea that would make your radio better? Describe it and how you would use it.</p><a class="btn btn-quiet" href="https://github.com/w5adh/W5ADH-2/issues/new?title=Idea%3A%20&amp;labels=enhancement&amp;body=What%20would%20you%20like%20Capsule%20to%20do%3F%0AHow%20would%20you%20use%20it%3F%0AWhich%20radio%3A%0A" target="_blank" rel="noopener">Suggest a feature</a></div></li>
+		<li style="--fc:#0a84ff"><span class="cap-ico"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 7h22v14H15l-6 5v-5H5z"/><path d="M10 12h12M10 16h8"/></svg></span><div><h3>Share your feedback</h3><p>Comments, criticism and praise are all welcome. Honest feedback is what makes the next release better.</p><a class="btn btn-quiet" href="https://github.com/w5adh/W5ADH-2/issues/new?title=Feedback%3A%20&amp;labels=feedback&amp;body=Radio%3A%0AWhat%20you%20like%3A%0AWhat%20could%20be%20better%3A%0A" target="_blank" rel="noopener">Send feedback</a></div></li>
+	</ul>
+	<p class="cap-rad">Messages go to the Capsule project on GitHub; a free GitHub account is needed to post.</p>
 </section>
 
 <section class="wrap bx-section" aria-labelledby="steps-title">
@@ -280,5 +299,16 @@
 }
 </script>
 <script type="module" src="../static/js/counter.js?v=7475385c89"></script>
+<script>
+{
+	// Share Capsule: the system's share sheet where there is one, else the link copied
+	const url = new URL("./", location.href).href, title = document.title;
+	const copy = document.querySelector("[data-copy]"), share = document.querySelector("[data-share]"), mail = document.querySelector("[data-mail]");
+	if (mail) mail.href += encodeURIComponent(url);
+	const copied = async () => { try { await navigator.clipboard.writeText(url); const t = copy.textContent; copy.textContent = copy.dataset.done; setTimeout(() => { copy.textContent = t; }, 2000); } catch { prompt("", url); } };
+	copy?.addEventListener("click", copied);
+	share?.addEventListener("click", async () => { if (navigator.share) { try { await navigator.share({ title, url }); } catch {} } else copied(); });
+}
+</script>
 </body>
 </html>

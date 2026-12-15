@@ -352,3 +352,13 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 .cap-new { font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 3px 8px; border-radius: 99px; background: var(--fc); color: #000; }
 .cap-rad { font-size: .78rem; color: var(--muted); opacity: .8; }
 .cap-feats li:has(.cap-new) { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fc) 45%, transparent); }
+
+/* Share Capsule and the feedback cards */
+.cap-share-card { display: grid; grid-template-columns: 64px 1fr; gap: 18px; align-items: start; padding: 24px 26px; border-radius: var(--radius);
+	background: linear-gradient(135deg, color-mix(in srgb, var(--fc) 14%, var(--surface)), var(--surface)); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fc) 35%, transparent); }
+.cap-share-card .cap-ico { width: 64px; height: 64px; border-radius: 20px; }
+.cap-share-card h2 { margin: 0 0 8px; font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.cap-share-card p { margin: 0 0 12px; color: var(--muted); max-width: 62ch; }
+.cap-share-btns { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 !important; }
+.cap-fb li .btn { margin-top: 4px; }
+@media (max-width: 560px) { .cap-share-card { grid-template-columns: 1fr; } }
