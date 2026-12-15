@@ -3,12 +3,12 @@
   "board": "mduv380",
   "board_name": "TYT MD-UV380",
   "version": "2.3",
-  "git": "7d263ef3",
-  "git_full": "7d263ef379d6835d5ec70ce7b4f63b206f1a397d",
+  "git": "789f9218",
+  "git_full": "789f92186c337ffdeb9b37cce0ac92d8dbe27d1a",
   "image": {
     "file": "rfoundry-mduv380-2.3.bin",
     "size": 698364,
-    "sha256": "dd547e033564dc37b9697f4d8d329041f864e130b1f59c44a5737739e106cebe"
+    "sha256": "dc52297ff53efc69f8dbf00508657992f3c2c4219b27661ff312cc003ad489cd"
   },
   "ranges": [
     {
@@ -348,7 +348,7 @@
   "toolchain": "arm-none-eabi-gcc (Arm GNU Toolchain 13.3.Rel1 (Build arm-13.24)) 13.3.1 20240614",
   "variant": "full",
   "off": "VOICE_CAPTURE,NET_PPP,DEBUGLINK_DMRIP,BACKLIGHT_TEST,FONT_AA,LANG_ES,LANG_IT,LANG_FR,LANG_ZH,CJK_GLYPHS,LANG_DEFAULT_ES,LANG_DEFAULT_IT,LANG_DEFAULT_FR,LANG_DEFAULT_ZH,AUDIO_PROBE,APRS_IGATE,SATELLITE_TLE,AIR_RAW",
-  "git_time": 1797302410,
+  "git_time": 1797303847,
   "build_options": {
     "POWER": "5w"
   }
