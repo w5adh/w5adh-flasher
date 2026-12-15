@@ -23,7 +23,7 @@ async function show() {
 show().catch(() => {});
 
 // The newest release in the top menu, after the tabs: its number and the day it was built (data/releases.json, the
-// firmware sync's), linked to the release on GitHub
+// firmware sync's), as text
 async function release() {
 	const nav = document.getElementById("site-nav");
 	if (!nav) return;
@@ -33,11 +33,8 @@ async function release() {
 	const es = (document.documentElement.lang || "").startsWith("es");
 	const day = r.git_time ? new Date(r.git_time * 1000).toLocaleDateString(es ? "es-ES" : "en-US",
 		{ year: "numeric", month: "short", day: "numeric" }) : "";
-	const a = document.createElement("a");
+	const a = document.createElement("span");	// text only, kept current: no link
 	a.className = "nav-release";
-	a.href = `https://github.com/w5adh/W5ADH-2/releases/tag/Capsule_v${r.version}`;
-	a.target = "_blank";
-	a.rel = "noopener";
 	a.title = (es ? "La versión más reciente de Capsule: v" : "The newest Capsule release: v") + r.version + (day ? `, ${day}` : "");
 	const label = document.createElement("span");
 	label.className = "nav-release-label";

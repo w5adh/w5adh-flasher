@@ -325,13 +325,12 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 }
 
 /* the newest release after the menu's tabs (static/js/counter.js release()): "Latest Release" over the number and day */
-.site-nav a.nav-release { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 1px; margin-left: 4px;
+.site-nav .nav-release { display: inline-flex; cursor: default; flex-direction: column; align-items: flex-start; gap: 1px; margin-left: 4px;
 	padding: 4px 12px; border: 1px solid #4a463d; border-radius: 14px; line-height: 1.1; white-space: nowrap; }
-.site-nav a.nav-release .nav-release-label { font-size: 0.62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+.site-nav .nav-release .nav-release-label { font-size: 0.62rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
 	color: var(--muted, #a39d88); }
-.site-nav a.nav-release .nav-release-line { font-size: 0.8rem; font-weight: 600; color: var(--muted, #a39d88); }
-.site-nav a.nav-release strong { color: var(--text, #e6dcc0); }
-.site-nav a.nav-release:hover { border-color: #6a6557; }
+.site-nav .nav-release .nav-release-line { font-size: 0.8rem; font-weight: 600; color: var(--muted, #a39d88); }
+.site-nav .nav-release strong { color: var(--text, #e6dcc0); }
 /* a narrower window keeps the tabs on one line: the day goes to the tooltip; the phone menu has room */
-@media (min-width: 761px) and (max-width: 1240px) { .site-nav a.nav-release .nav-release-day { display: none; } }
-@media (min-width: 761px) and (max-width: 1140px) { .site-nav a:not(.nav-release) { padding-left: 9px; padding-right: 9px; } }
+@media (min-width: 761px) and (max-width: 1240px) { .site-nav .nav-release .nav-release-day { display: none; } }
+@media (min-width: 761px) and (max-width: 1140px) { .site-nav a { padding-left: 9px; padding-right: 9px; } }
