@@ -308,3 +308,7 @@ a.bx-card:hover { background: var(--surface-2); text-decoration: none; }
 .bx-emu-key { padding: 9px 0; border-radius: 12px; border: 1px solid #3a372f; background: #24221d; color: #e6dcc0;
 	font: 700 15px/1 var(--font-sans, system-ui); cursor: pointer; touch-action: manipulation; }
 .bx-emu-key:active { background: #3a372f; }
+
+/* the codeplug editor's picture: a drawing, not pixel art (static/img/radios/codeplug-programming.svg) */
+.station-art img.station-anim { image-rendering: auto; }
+.page-head .station-art img.station-anim { max-height: 300px; }
