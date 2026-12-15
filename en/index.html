@@ -5,8 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Capsule · Firmware flasher</title>
-<meta name="claude:search" content="Home page of the Capsule Flasher, a browser firmware installer for the Baofeng DM-32UV, TYT MD-380 and MD-UV380 ham radios. A live radio screen shows the Bubble menu in each of the fourteen Visual styles, with swatches to switch between them. Black page with charcoal rounded bubbles and tan text.">
-<meta name="description" content="Install Capsule firmware on the Baofeng DM-32UV, TYT MD-380 and MD-UV380 from your browser, and pick from fourteen Visual styles.">
+<meta name="claude:search" content="Home page of the Capsule Flasher, a browser firmware installer for the Baofeng DM-32UV, TYT MD-380 and MD-UV380 ham radios. A live radio screen shows the Bubble menu in each of the fifteen Visual styles, with swatches to switch between them. Black page with charcoal rounded bubbles and tan text.">
+<meta name="description" content="Install Capsule firmware on the Baofeng DM-32UV, TYT MD-380 and MD-UV380 from your browser, and pick from fifteen Visual styles.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Capsule">
 <meta property="og:title" content="Capsule · Firmware flasher">
@@ -46,7 +46,7 @@
 			<h2 class="cap-hero"><img src="../static/img/brand/capsule-mark.svg?v=1" alt="Capsule" width="800" height="216"></h2>
 			<p class="bx-pill">DM-32UV · MD-380 · MD-UV380</p>
 			<h1>Your radio,<br>only better.</h1>
-			<p class="bx-lead">Capsule puts every menu option in its own rounded bubble, in fourteen color styles you switch on the radio. Install it from this page over your programming cable. Nothing leaves your computer.</p>
+			<p class="bx-lead">Capsule puts every menu option in its own rounded bubble, in fifteen color styles you switch on the radio. Install it from this page over your programming cable. Nothing leaves your computer.</p>
 			<div class="bx-actions">
 				<a class="bx-btn bx-btn-main" href="../en/flash/index.html">Install firmware</a>
 				<a class="bx-btn" href="#styles">See the styles</a>
@@ -107,7 +107,7 @@
 </section>
 
 <section class="wrap bx-section" id="styles" aria-labelledby="styles-title">
-	<h2 id="styles-title">Fourteen Visual styles</h2>
+	<h2 id="styles-title">Fifteen Visual styles</h2>
 	<p class="bx-sub">Tap a style to see it on the screen above. All of them come with the firmware.</p>
 	<div class="bx-swatches" id="swatches"></div>
 </section>
@@ -185,6 +185,7 @@
 		["Oklahoma", "#841617", "#fdf9d8", "#fdf9d8", "#4d0b0c", "#b06e68", "#fdf9d8", "#22a322", "#23231f"],
 		["Matrix", "#000008", "#1fd63a", "#1fd63a", "#08080a", "#0e5a1c", "#1fd63a", "#ffffff", "#08080a", "#1fd63a"],
 		["Redline", "#000008", "#ff2a1f", "#ff2a1f", "#08080a", "#641410", "#ff2a1f", "#22a322", "#23231f", "#ff2a1f"],
+		["Mono", "#000008", "#ffffff", "#ffffff", "#08080a", "#969696", "#ffffff", "#28d648", "#08080a", "#ffffff"],
 	];
 	const screen = document.getElementById("screen"), label = document.getElementById("style-name"), sw = document.getElementById("swatches");
 	sw.innerHTML = S.map(([n, box, tx, sel, ink, dim, heard, rx, rxink, line], i) =>

@@ -7,7 +7,7 @@
 // 160 x 128 TYT screens have room for. A new radio needs no change here.
 
 // The firmware's palettes (custom-ui.patch cu_pal): name, bubble, text, dim, last-heard text, call fill, text on call,
-// outline (Matrix, Redline)
+// outline (Matrix, Redline, Mono)
 export const STYLES = [
 	["Charcoal", "#3a3a39", "#c9bf9f", "#69665a", "#c9bf9f", "#22a322", "#23231f"],
 	["Tan", "#c9bf9f", "#3a3a39", "#969078", "#c9bf9f", "#22a322", "#23231f"],
@@ -23,6 +23,7 @@ export const STYLES = [
 	["Oklahoma", "#841617", "#fdf9d8", "#b06e68", "#fdf9d8", "#22a322", "#23231f"],
 	["Matrix", "#000008", "#1fd63a", "#0e5a1c", "#1fd63a", "#ffffff", "#08080a", "#1fd63a"],
 	["Redline", "#000008", "#ff2a1f", "#641410", "#ff2a1f", "#22a322", "#23231f", "#ff2a1f"],
+	["Mono", "#000008", "#ffffff", "#969696", "#ffffff", "#28d648", "#08080a", "#ffffff"],
 ];
 
 const NS = "http://www.w3.org/2000/svg";
