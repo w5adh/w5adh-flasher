@@ -2,18 +2,18 @@
   "format": "rfoundry-release/1",
   "board": "dm32",
   "board_name": "Baofeng DM-32UV",
-  "version": "2.4.1",
-  "git": "10fb3814",
-  "git_full": "10fb38143d5f22bdcc84360710128163aa0db862",
+  "version": "2.4.2",
+  "git": "ad06b67b",
+  "git_full": "ad06b67bd30f930397b578e9028a8497541acdca",
   "image": {
-    "file": "rfoundry-dm32-es-2.4.1.bin",
-    "size": 893652,
-    "sha256": "4257c82d933a92f3f5a1333d2922c8300d2228017fc1bd842fde1a1449093720"
+    "file": "rfoundry-dm32-es-2.4.2.bin",
+    "size": 894452,
+    "sha256": "38624175d746c4b9336d3feda03d383a011cd0f7abd0e9823bf714181b4a95ae"
   },
   "ranges": [
     {
       "addr": "0x0300C000",
-      "size": 893652
+      "size": 894452
     }
   ],
   "sectors": [
@@ -37,5 +37,5 @@
   "toolchain": "csky-elf-gcc (GCC) 14.3.0",
   "variant": "es",
   "off": "USB_SERIAL_REQUEST,VOICE_CAPTURE,ZONE_SHARE,NET_HTTP,NET_HTTP_GZIP,NET_WEBCTL,NET_RIGCTL,NET_APRSIS,NET_USRP,SNMP,SFR,SFR_DUALPATH_RX,SFR_CWID,HOTSPOT_SPLIT,DIAG,BACKLIGHT_TEST,LANG_ES,LANG_IT,LANG_FR,LANG_ZH,LANG_DEFAULT_ES,LANG_DEFAULT_IT,LANG_DEFAULT_FR,LANG_DEFAULT_ZH,VIBRATE,AIR_RAW,SATELLITE_TLE",
-  "git_time": 1797369447
+  "git_time": 1797389876
 }
